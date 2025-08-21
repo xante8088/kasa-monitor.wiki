@@ -3,15 +3,15 @@
 Complete REST API reference for Kasa Monitor.
 
 ## Base URL
-```
-http://localhost:8000/api
-```
+
+    http://localhost:5272/api
 
 ## Authentication
 
 Most endpoints require JWT authentication. The application uses secure JWT secret management with rotation support.
 
 ### Get Token
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -23,6 +23,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
@@ -37,7 +38,9 @@ Content-Type: application/json
 ```
 
 ### Using Token
+
 Include in Authorization header:
+
 ```http
 Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc...
 ```
@@ -47,12 +50,15 @@ Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc...
 ### Authentication
 
 #### Check Setup Required
+
 ```http
 GET /api/auth/setup-required
 ```
+
 Returns whether initial admin setup is needed.
 
 #### Create Admin (First Time)
+
 ```http
 POST /api/auth/setup
 Content-Type: application/json
@@ -66,12 +72,14 @@ Content-Type: application/json
 ```
 
 #### Get Current User
+
 ```http
 GET /api/auth/me
 Authorization: Bearer {token}
 ```
 
 #### Logout
+
 ```http
 POST /api/auth/logout
 Authorization: Bearer {token}
@@ -80,11 +88,13 @@ Authorization: Bearer {token}
 ### Device Management
 
 #### List All Devices
+
 ```http
 GET /api/devices
 ```
 
 **Response:**
+
 ```json
 [
   {
@@ -105,6 +115,7 @@ GET /api/devices
 ```
 
 #### Discover Devices
+
 ```http
 POST /api/discover
 Content-Type: application/json
@@ -116,6 +127,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "discovered": 5
@@ -123,6 +135,7 @@ Content-Type: application/json
 ```
 
 #### Add Manual Device
+
 ```http
 POST /api/devices/manual
 Content-Type: application/json
@@ -134,21 +147,25 @@ Content-Type: application/json
 ```
 
 #### Get Device Details
+
 ```http
 GET /api/device/{device_ip}
 ```
 
 #### Get Device History
+
 ```http
 GET /api/device/{device_ip}/history?start_time=2024-01-01&end_time=2024-01-31&interval=1h
 ```
 
 **Query Parameters:**
-- `start_time`: ISO 8601 datetime (optional)
-- `end_time`: ISO 8601 datetime (optional)
-- `interval`: Data aggregation interval (1h, 6h, 1d)
+
+*   `start_time`: ISO 8601 datetime (optional)
+*   `end_time`: ISO 8601 datetime (optional)
+*   `interval`: Data aggregation interval (1h, 6h, 1d)
 
 **Response:**
+
 ```json
 [
   {
@@ -161,11 +178,13 @@ GET /api/device/{device_ip}/history?start_time=2024-01-01&end_time=2024-01-31&in
 ```
 
 #### Get Device Statistics
+
 ```http
 GET /api/device/{device_ip}/stats
 ```
 
 **Response:**
+
 ```json
 {
   "daily_usage_kwh": 0.86,
@@ -181,6 +200,7 @@ GET /api/device/{device_ip}/stats
 ```
 
 #### Control Device
+
 ```http
 POST /api/device/{device_ip}/control
 Content-Type: application/json
@@ -191,6 +211,7 @@ Content-Type: application/json
 ```
 
 #### Remove Device
+
 ```http
 DELETE /api/devices/{device_ip}
 ```
@@ -198,11 +219,13 @@ DELETE /api/devices/{device_ip}
 ### Electricity Rates
 
 #### Get Current Rates
+
 ```http
 GET /api/rates
 ```
 
 **Response:**
+
 ```json
 {
   "rate_type": "tiered",
@@ -232,6 +255,7 @@ GET /api/rates
 ```
 
 #### Update Rates
+
 ```http
 POST /api/rates
 Content-Type: application/json
@@ -248,11 +272,13 @@ Content-Type: application/json
 ### Cost Analysis
 
 #### Calculate Costs
+
 ```http
 GET /api/costs?start_date=2024-01-01&end_date=2024-01-31
 ```
 
 **Response:**
+
 ```json
 {
   "total_cost": 45.67,
@@ -280,12 +306,14 @@ GET /api/costs?start_date=2024-01-01&end_date=2024-01-31
 ### User Management
 
 #### List Users
+
 ```http
 GET /api/users
 Authorization: Bearer {admin_token}
 ```
 
 #### Create User
+
 ```http
 POST /api/users
 Authorization: Bearer {admin_token}
@@ -301,6 +329,7 @@ Content-Type: application/json
 ```
 
 #### Update User
+
 ```http
 PATCH /api/users/{user_id}
 Authorization: Bearer {admin_token}
@@ -313,6 +342,7 @@ Content-Type: application/json
 ```
 
 #### Delete User
+
 ```http
 DELETE /api/users/{user_id}
 Authorization: Bearer {admin_token}
@@ -321,12 +351,14 @@ Authorization: Bearer {admin_token}
 ### Two-Factor Authentication
 
 #### Check 2FA Status
+
 ```http
 GET /api/auth/2fa/status
 Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "enabled": false
@@ -334,12 +366,14 @@ Authorization: Bearer {token}
 ```
 
 #### Setup 2FA
+
 ```http
 POST /api/auth/2fa/setup
 Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "secret": "JBSWY3DPEHPK3PXP",
@@ -353,6 +387,7 @@ Authorization: Bearer {token}
 ```
 
 #### Verify 2FA
+
 ```http
 POST /api/auth/2fa/verify
 Authorization: Bearer {token}
@@ -364,6 +399,7 @@ Content-Type: application/json
 ```
 
 #### Disable 2FA
+
 ```http
 POST /api/auth/2fa/disable
 Authorization: Bearer {token}
@@ -372,12 +408,14 @@ Authorization: Bearer {token}
 ### System Configuration
 
 #### Get System Config
+
 ```http
 GET /api/system/config
 Authorization: Bearer {admin_token}
 ```
 
 #### Update System Config
+
 ```http
 PUT /api/system/config
 Authorization: Bearer {admin_token}
@@ -392,11 +430,13 @@ Content-Type: application/json
 ```
 
 #### Get System Status
+
 ```http
 GET /api/system/status
 ```
 
 **Response:**
+
 ```json
 {
   "version": "1.0.0",
@@ -410,11 +450,13 @@ GET /api/system/status
 ### Network Settings
 
 #### Get Network Configuration
+
 ```http
 GET /api/settings/network
 ```
 
 **Response:**
+
 ```json
 {
   "network_mode": "bridge",
@@ -427,11 +469,13 @@ GET /api/settings/network
 ### Data Export
 
 #### Get Export Formats
+
 ```http
 GET /api/exports/formats
 ```
 
 **Response:**
+
 ```json
 [
   {
@@ -453,16 +497,19 @@ GET /api/exports/formats
 ```
 
 #### Get Available Devices for Export
+
 ```http
 GET /api/exports/devices
 ```
 
 #### Get Available Metrics
+
 ```http
 GET /api/exports/metrics
 ```
 
 #### Create Export
+
 ```http
 POST /api/exports/create
 Content-Type: application/json
@@ -480,16 +527,19 @@ Content-Type: application/json
 ```
 
 #### Get Export History
+
 ```http
 GET /api/exports/history?limit=50
 ```
 
 #### Download Export
+
 ```http
 GET /api/exports/download/{export_id}
 ```
 
 #### Delete Export
+
 ```http
 DELETE /api/exports/{export_id}
 ```
@@ -497,12 +547,14 @@ DELETE /api/exports/{export_id}
 ### SSL Certificate Management
 
 #### Get SSL Files
+
 ```http
 GET /api/ssl/files
 Authorization: Bearer {admin_token}
 ```
 
 **Response:**
+
 ```json
 {
   "cert_exists": true,
@@ -517,6 +569,7 @@ Authorization: Bearer {admin_token}
 ```
 
 #### Generate CSR
+
 ```http
 POST /api/ssl/generate-csr
 Authorization: Bearer {admin_token}
@@ -532,17 +585,20 @@ Content-Type: application/json
 ```
 
 #### Download SSL Files
+
 ```http
 GET /api/ssl/download/{filename}
 Authorization: Bearer {admin_token}
 ```
 
 Where filename can be:
-- `cert.pem` - SSL certificate
-- `key.pem` - Private key
-- `csr.pem` - Certificate signing request
+
+*   `cert.pem` - SSL certificate
+*   `key.pem` - Private key
+*   `csr.pem` - Certificate signing request
 
 #### Upload SSL Certificate
+
 ```http
 POST /api/system/ssl/upload-cert
 Authorization: Bearer {admin_token}
@@ -553,11 +609,13 @@ Form Data:
 ```
 
 **Security Notes:**
-- File size limited by MAX_UPLOAD_SIZE_MB (default: 10MB)
-- File type validation enforced
-- Files are quarantined and validated before processing
+
+*   File size limited by MAX\_UPLOAD\_SIZE\_MB (default: 10MB)
+*   File type validation enforced
+*   Files are quarantined and validated before processing
 
 #### Upload SSL Private Key
+
 ```http
 POST /api/system/ssl/upload-key
 Authorization: Bearer {admin_token}
@@ -568,19 +626,22 @@ Form Data:
 ```
 
 **Security Notes:**
-- File size limited by MAX_UPLOAD_SIZE_MB (default: 10MB)
-- File type validation enforced
-- Files are quarantined and validated before processing
+
+*   File size limited by MAX\_UPLOAD\_SIZE\_MB (default: 10MB)
+*   File type validation enforced
+*   Files are quarantined and validated before processing
 
 ### Backup Management
 
 #### List Backups
+
 ```http
 GET /api/backups
 Authorization: Bearer {admin_token}
 ```
 
 **Response:**
+
 ```json
 [
   {
@@ -594,6 +655,7 @@ Authorization: Bearer {admin_token}
 ```
 
 #### Create Backup
+
 ```http
 POST /api/backups/create
 Authorization: Bearer {admin_token}
@@ -608,18 +670,21 @@ Content-Type: application/json
 ```
 
 #### Download Backup
+
 ```http
 GET /api/backups/{filename}/download
 Authorization: Bearer {admin_token}
 ```
 
 #### Delete Backup
+
 ```http
 DELETE /api/backups/{filename}
 Authorization: Bearer {admin_token}
 ```
 
 #### Restore Backup
+
 ```http
 POST /api/backups/restore
 Authorization: Bearer {admin_token}
@@ -631,6 +696,7 @@ Form Data:
 ```
 
 #### Get Backup Progress
+
 ```http
 GET /api/backups/progress
 Authorization: Bearer {admin_token}
@@ -639,12 +705,14 @@ Authorization: Bearer {admin_token}
 ### Backup Schedules
 
 #### Get Backup Schedules
+
 ```http
 GET /api/backups/schedules
 Authorization: Bearer {admin_token}
 ```
 
 #### Create Backup Schedule
+
 ```http
 POST /api/backups/schedules
 Authorization: Bearer {admin_token}
@@ -663,12 +731,14 @@ Content-Type: application/json
 ```
 
 #### Update Backup Schedule
+
 ```http
 PUT /api/backups/schedules/{schedule_id}
 Authorization: Bearer {admin_token}
 ```
 
 #### Delete Backup Schedule
+
 ```http
 DELETE /api/backups/schedules/{schedule_id}
 Authorization: Bearer {admin_token}
@@ -677,11 +747,13 @@ Authorization: Bearer {admin_token}
 ### Health Monitoring
 
 #### Basic Health Check
+
 ```http
 GET /api/health
 ```
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -690,12 +762,14 @@ GET /api/health
 ```
 
 #### Detailed Health Check
+
 ```http
 GET /api/health/detailed
 Authorization: Bearer {admin_token}
 ```
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -734,8 +808,9 @@ Authorization: Bearer {admin_token}
 ## WebSocket Events
 
 Connect to WebSocket for real-time updates:
+
 ```javascript
-const socket = io('ws://localhost:8000');
+const socket = io('ws://localhost:5272');
 
 socket.on('connect', () => {
   console.log('Connected to WebSocket');
@@ -752,6 +827,7 @@ socket.on('device_update', (data) => {
 ### Events
 
 #### Device Update
+
 ```json
 {
   "event": "device_update",
@@ -765,6 +841,7 @@ socket.on('device_update', (data) => {
 ```
 
 #### Device Status Change
+
 ```json
 {
   "event": "device_status",
@@ -777,6 +854,7 @@ socket.on('device_update', (data) => {
 ## Error Responses
 
 ### Standard Error Format
+
 ```json
 {
   "detail": "Error message",
@@ -786,23 +864,26 @@ socket.on('device_update', (data) => {
 ```
 
 ### Common Status Codes
-- `200` - Success
-- `201` - Created
-- `400` - Bad Request
-- `401` - Unauthorized
-- `403` - Forbidden
-- `404` - Not Found
-- `409` - Conflict
-- `422` - Validation Error
-- `500` - Internal Server Error
+
+*   `200` - Success
+*   `201` - Created
+*   `400` - Bad Request
+*   `401` - Unauthorized
+*   `403` - Forbidden
+*   `404` - Not Found
+*   `409` - Conflict
+*   `422` - Validation Error
+*   `500` - Internal Server Error
 
 ## Rate Limiting
 
 API requests are limited to:
-- 100 requests per minute per IP
-- 1000 requests per hour per user
+
+*   100 requests per minute per IP
+*   1000 requests per hour per user
 
 Headers indicate rate limit status:
+
 ```http
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 95
@@ -812,27 +893,30 @@ X-RateLimit-Reset: 1704456000
 ## CORS Policy
 
 Cross-Origin Resource Sharing (CORS) is strictly enforced:
-- Origins must be explicitly whitelisted via CORS_ALLOWED_ORIGINS
-- No wildcard origins allowed in production
-- Preflight requests are validated
-- CORS violations are logged for security monitoring
+
+*   Origins must be explicitly whitelisted via CORS\_ALLOWED\_ORIGINS
+*   No wildcard origins allowed in production
+*   Preflight requests are validated
+*   CORS violations are logged for security monitoring
 
 ## File Upload Security
 
 All file uploads are subject to:
-- Size limits (MAX_UPLOAD_SIZE_MB, default: 10MB)
-- File type validation (extension and MIME type)
-- Quarantine and validation before processing
-- Plugin signature verification (when REQUIRE_PLUGIN_SIGNATURES=true)
+
+*   Size limits (MAX\_UPLOAD\_SIZE\_MB, default: 10MB)
+*   File type validation (extension and MIME type)
+*   Quarantine and validation before processing
+*   Plugin signature verification (when REQUIRE\_PLUGIN\_SIGNATURES=true)
 
 ## Examples
 
 ### Python
+
 ```python
 import requests
 
 # Login
-response = requests.post('http://localhost:8000/api/auth/login', json={
+response = requests.post('http://localhost:5272/api/auth/login', json={
     'username': 'admin',
     'password': 'password123'
 })
@@ -840,14 +924,15 @@ token = response.json()['access_token']
 
 # Get devices
 headers = {'Authorization': f'Bearer {token}'}
-devices = requests.get('http://localhost:8000/api/devices', headers=headers)
+devices = requests.get('http://localhost:5272/api/devices', headers=headers)
 print(devices.json())
 ```
 
 ### JavaScript
+
 ```javascript
 // Login
-const loginRes = await fetch('http://localhost:8000/api/auth/login', {
+const loginRes = await fetch('http://localhost:5272/api/auth/login', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -858,23 +943,24 @@ const loginRes = await fetch('http://localhost:8000/api/auth/login', {
 const { access_token } = await loginRes.json();
 
 // Get devices
-const devicesRes = await fetch('http://localhost:8000/api/devices', {
+const devicesRes = await fetch('http://localhost:5272/api/devices', {
   headers: { 'Authorization': `Bearer ${access_token}` }
 });
 const devices = await devicesRes.json();
 ```
 
 ### cURL
+
 ```bash
 # Login
-TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/login \
+TOKEN=$(curl -s -X POST http://localhost:5272/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"password123"}' \
   | jq -r .access_token)
 
 # Get devices
 curl -H "Authorization: Bearer $TOKEN" \
-  http://localhost:8000/api/devices
+  http://localhost:5272/api/devices
 ```
 
 ## SDK Support
@@ -889,13 +975,13 @@ Future versions will use `/api/v2/` format.
 
 ## Need Help?
 
-- Check the [FAQ](FAQ)
-- Open an [issue](https://github.com/xante8088/kasa-monitor/issues)
-- See [examples](https://github.com/xante8088/kasa-monitor/tree/main/examples)
+*   Check the [FAQ](FAQ)
+*   Open an [issue](https://github.com/xante8088/kasa-monitor/issues)
+*   See [examples](https://github.com/xante8088/kasa-monitor/tree/main/examples)
 
----
+***
 
-**Document Version:** 1.1.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.1.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Added security notes for file uploads, CORS policy, and JWT authentication updates

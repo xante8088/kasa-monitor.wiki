@@ -6,29 +6,28 @@ Comprehensive audit logging system for security, compliance, and operational mon
 
 Kasa Monitor includes a robust audit logging system that tracks all security events, system operations, and user activities. This system provides detailed logs for compliance, security monitoring, and troubleshooting.
 
-```
-┌─────────────────────────────────────┐
-│         Audit Logging System       │
-├─────────────────────────────────────┤
-│  1. Security Events                 │
-│  2. System Operations               │
-│  3. User Activities                 │
-│  4. Performance Monitoring          │
-│  5. Error Tracking                  │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │         Audit Logging System       │
+    ├─────────────────────────────────────┤
+    │  1. Security Events                 │
+    │  2. System Operations               │
+    │  3. User Activities                 │
+    │  4. Performance Monitoring          │
+    │  5. Error Tracking                  │
+    └─────────────────────────────────────┘
 
 ## Features
 
 ### ✅ **Implemented**
-- **Security Event Logging** - Login, logout, authentication failures
-- **System Operation Logging** - Backup operations, configuration changes
-- **User Activity Tracking** - Device control, permission changes
-- **Performance Monitoring** - API response times, threshold alerts
-- **Error Logging** - System errors with detailed context
-- **Database Storage** - SQLite-based audit log storage
-- **File-based Logging** - Dual destination logging
-- **Integrity Protection** - Checksums for log entries
+
+*   **Security Event Logging** - Login, logout, authentication failures
+*   **System Operation Logging** - Backup operations, configuration changes
+*   **User Activity Tracking** - Device control, permission changes
+*   **Performance Monitoring** - API response times, threshold alerts
+*   **Error Logging** - System errors with detailed context
+*   **Database Storage** - SQLite-based audit log storage
+*   **File-based Logging** - Dual destination logging
+*   **Integrity Protection** - Checksums for log entries
 
 ## Configuration
 
@@ -126,6 +125,7 @@ Authorization: Bearer {admin_token}
 ```
 
 **Response:**
+
 ```json
 {
   "logs": [
@@ -159,9 +159,10 @@ Authorization: Bearer {admin_token}
 ```
 
 **Supported Formats:**
-- CSV
-- JSON
-- PDF (summary report)
+
+*   CSV
+*   JSON
+*   PDF (summary report)
 
 ## Security Features
 
@@ -360,50 +361,51 @@ async def cleanup_old_logs():
 
 ### Security Considerations
 
-1. **Log Storage Security**
-   - Separate audit log database
-   - Read-only access for most users
-   - Regular backup of audit logs
+1.  **Log Storage Security**
+    *   Separate audit log database
+    *   Read-only access for most users
+    *   Regular backup of audit logs
 
-2. **Access Control**
-   - Admin-only access to audit logs
-   - Role-based log viewing
-   - Audit log access logging
+2.  **Access Control**
+    *   Admin-only access to audit logs
+    *   Role-based log viewing
+    *   Audit log access logging
 
-3. **Integrity Protection**
-   - Cryptographic checksums
-   - Regular integrity verification
-   - Tamper detection alerts
+3.  **Integrity Protection**
+    *   Cryptographic checksums
+    *   Regular integrity verification
+    *   Tamper detection alerts
 
 ### Performance Optimization
 
-1. **Async Logging**
-   ```python
-   # Non-blocking audit logging
-   await audit_logger.log_event_async(event)
-   ```
+1.  **Async Logging**
+    ```python
+    # Non-blocking audit logging
+    await audit_logger.log_event_async(event)
+    ```
 
-2. **Batch Processing**
-   ```python
-   # Batch multiple events
-   await audit_logger.log_events_batch(events)
-   ```
+2.  **Batch Processing**
+    ```python
+    # Batch multiple events
+    await audit_logger.log_events_batch(events)
+    ```
 
-3. **Log Rotation**
-   ```python
-   # Automatic log file rotation
-   logging.handlers.RotatingFileHandler(
-       filename="audit.log",
-       maxBytes=10485760,  # 10MB
-       backupCount=5
-   )
-   ```
+3.  **Log Rotation**
+    ```python
+    # Automatic log file rotation
+    logging.handlers.RotatingFileHandler(
+        filename="audit.log",
+        maxBytes=10485760,  # 10MB
+        backupCount=5
+    )
+    ```
 
 ## Troubleshooting
 
 ### Common Issues
 
 **Audit logging not working:**
+
 ```bash
 # Check audit logger initialization
 docker logs kasa-monitor | grep "audit"
@@ -413,6 +415,7 @@ docker exec kasa-monitor ls -la /app/logs/audit/
 ```
 
 **High disk usage:**
+
 ```bash
 # Check log file sizes
 du -sh /app/logs/audit/*
@@ -423,6 +426,7 @@ echo "AUDIT_LOG_BACKUP_COUNT=5" >> .env
 ```
 
 **Performance impact:**
+
 ```bash
 # Monitor audit logging performance
 grep "audit.*slow" /app/logs/app.log
@@ -433,24 +437,24 @@ echo "AUDIT_ASYNC_ONLY=true" >> .env
 
 ## Related Pages
 
-- [Security Guide](Security-Guide) - Overall security practices
-- [User Management](User-Management) - User activity tracking
-- [API Documentation](API-Documentation) - Audit API endpoints
-- [Database Schema](Database-Schema) - Audit log schema
+*   [Security Guide](Security-Guide) - Overall security practices
+*   [User Management](User-Management) - User activity tracking
+*   [API Documentation](API-Documentation) - Audit API endpoints
+*   [Database Schema](Database-Schema) - Audit log schema
 
 ## Implementation Details
 
 The audit logging system was implemented as part of a comprehensive security enhancement and includes:
 
-- **Priority 1**: Security event logging (authentication, authorization)
-- **Priority 2**: System operations logging (backup, configuration, errors)
-- **Priority 3**: Enhanced coverage (device management, API performance, user activities)
+*   **Priority 1**: Security event logging (authentication, authorization)
+*   **Priority 2**: System operations logging (backup, configuration, errors)
+*   **Priority 3**: Enhanced coverage (device management, API performance, user activities)
 
 All audit events are stored with integrity checksums and support both database and file-based logging for redundancy and compliance requirements.
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

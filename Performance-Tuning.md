@@ -4,17 +4,15 @@ Complete guide for optimizing Kasa Monitor performance for various deployment sc
 
 ## Performance Overview
 
-```
-┌─────────────────────────────────────┐
-│    Performance Optimization Areas   │
-├─────────────────────────────────────┤
-│  1. Database Optimization           │
-│  2. Polling Efficiency              │
-│  3. Caching Strategy                │
-│  4. Resource Management             │
-│  5. Network Optimization            │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │    Performance Optimization Areas   │
+    ├─────────────────────────────────────┤
+    │  1. Database Optimization           │
+    │  2. Polling Efficiency              │
+    │  3. Caching Strategy                │
+    │  4. Resource Management             │
+    │  5. Network Optimization            │
+    └─────────────────────────────────────┘
 
 ## Quick Optimization
 
@@ -730,39 +728,44 @@ async def poll_device(device_ip):
 ## Optimization Checklist
 
 ### Database
-- [ ] Enable WAL mode
-- [ ] Create appropriate indexes
-- [ ] Implement data retention policy
-- [ ] Use connection pooling
-- [ ] Optimize queries with EXPLAIN
+
+*   \[ ] Enable WAL mode
+*   \[ ] Create appropriate indexes
+*   \[ ] Implement data retention policy
+*   \[ ] Use connection pooling
+*   \[ ] Optimize queries with EXPLAIN
 
 ### Caching
-- [ ] Implement Redis caching
-- [ ] Use appropriate TTL values
-- [ ] Cache API responses
-- [ ] Implement cache warming
-- [ ] Monitor cache hit rates
+
+*   \[ ] Implement Redis caching
+*   \[ ] Use appropriate TTL values
+*   \[ ] Cache API responses
+*   \[ ] Implement cache warming
+*   \[ ] Monitor cache hit rates
 
 ### Polling
-- [ ] Use concurrent polling
-- [ ] Implement adaptive intervals
-- [ ] Batch device requests
-- [ ] Cache recent readings
-- [ ] Skip unchanged devices
+
+*   \[ ] Use concurrent polling
+*   \[ ] Implement adaptive intervals
+*   \[ ] Batch device requests
+*   \[ ] Cache recent readings
+*   \[ ] Skip unchanged devices
 
 ### API
-- [ ] Enable response compression
-- [ ] Implement pagination
-- [ ] Use field filtering
-- [ ] Add request caching
-- [ ] Optimize serialization
+
+*   \[ ] Enable response compression
+*   \[ ] Implement pagination
+*   \[ ] Use field filtering
+*   \[ ] Add request caching
+*   \[ ] Optimize serialization
 
 ### Resources
-- [ ] Set container limits
-- [ ] Monitor memory usage
-- [ ] Optimize thread pools
-- [ ] Implement backpressure
-- [ ] Profile CPU usage
+
+*   \[ ] Set container limits
+*   \[ ] Monitor memory usage
+*   \[ ] Optimize thread pools
+*   \[ ] Implement backpressure
+*   \[ ] Profile CPU usage
 
 ## Troubleshooting
 
@@ -824,14 +827,14 @@ LIMIT 10;
 
 ## Related Pages
 
-- [System Configuration](System-Configuration) - Performance settings
-- [Database Schema](Database-Schema) - Database optimization
-- [Monitoring & Alerts](Monitoring-Alerts) - Performance monitoring
-- [Docker Deployment](Docker-Deployment) - Container optimization
+*   [System Configuration](System-Configuration) - Performance settings
+*   [Database Schema](Database-Schema) - Database optimization
+*   [Monitoring & Alerts](Monitoring-Alerts) - Performance monitoring
+*   [Docker Deployment](Docker-Deployment) - Container optimization
 
----
+***
 
-**Document Version:** 0.1.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 0.1.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

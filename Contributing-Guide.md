@@ -4,17 +4,15 @@ Thank you for considering contributing to Kasa Monitor! This guide will help you
 
 ## How to Contribute
 
-```
-┌─────────────────────────────────────┐
-│     Contribution Workflow           │
-├─────────────────────────────────────┤
-│  1. Fork Repository                 │
-│  2. Create Feature Branch           │
-│  3. Make Changes                    │
-│  4. Test Thoroughly                 │
-│  5. Submit Pull Request             │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │     Contribution Workflow           │
+    ├─────────────────────────────────────┤
+    │  1. Fork Repository                 │
+    │  2. Create Feature Branch           │
+    │  3. Make Changes                    │
+    │  4. Test Thoroughly                 │
+    │  5. Submit Pull Request             │
+    └─────────────────────────────────────┘
 
 ## Getting Started
 
@@ -81,18 +79,19 @@ git checkout -b docs/update-description
 
 ### Branch Naming Convention
 
-- `feature/` - New features
-- `fix/` - Bug fixes
-- `docs/` - Documentation updates
-- `refactor/` - Code refactoring
-- `test/` - Test additions/updates
-- `chore/` - Maintenance tasks
+*   `feature/` - New features
+*   `fix/` - Bug fixes
+*   `docs/` - Documentation updates
+*   `refactor/` - Code refactoring
+*   `test/` - Test additions/updates
+*   `chore/` - Maintenance tasks
 
 ### Making Changes
 
 #### Code Style
 
 **Python (Backend):**
+
 ```python
 # Follow PEP 8
 # Use type hints
@@ -125,6 +124,7 @@ DEFAULT_TIMEOUT = 30
 ```
 
 **TypeScript/JavaScript (Frontend):**
+
 ```typescript
 // Use TypeScript for type safety
 interface Device {
@@ -169,13 +169,14 @@ git commit -m "chore(deps): update dependencies"
 ```
 
 Types:
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation
-- `style`: Formatting, missing semicolons, etc.
-- `refactor`: Code restructuring
-- `test`: Adding tests
-- `chore`: Maintenance
+
+*   `feat`: New feature
+*   `fix`: Bug fix
+*   `docs`: Documentation
+*   `style`: Formatting, missing semicolons, etc.
+*   `refactor`: Code restructuring
+*   `test`: Adding tests
+*   `chore`: Maintenance
 
 ### Testing
 
@@ -203,6 +204,7 @@ npm run lint
 #### Writing Tests
 
 **Python Test Example:**
+
 ```python
 # tests/test_device_manager.py
 import pytest
@@ -240,6 +242,7 @@ async def test_device_discovery_timeout():
 ```
 
 **React Test Example:**
+
 ```typescript
 // tests/DeviceCard.test.tsx
 import { render, screen, fireEvent } from '@testing-library/react';
@@ -310,7 +313,7 @@ def calculate_energy_cost(
 
 #### API Documentation
 
-```python
+````python
 @app.get("/api/devices/{device_ip}/stats")
 async def get_device_stats(
     device_ip: str,
@@ -342,34 +345,39 @@ async def get_device_stats(
     - 400: Invalid period
     """
     # Implementation
-```
+````
 
 ## Pull Request Process
 
 ### Before Submitting
 
-1. **Update from upstream:**
+1.  **Update from upstream:**
+
 ```bash
 git fetch upstream
 git rebase upstream/main
 ```
 
-2. **Run all tests:**
+2.  **Run all tests:**
+
 ```bash
 ./scripts/run-tests.sh
 ```
 
-3. **Check code style:**
+3.  **Check code style:**
+
 ```bash
 ./scripts/lint.sh
 ```
 
-4. **Update documentation:**
-- Update README if needed
-- Add/update API docs
-- Update wiki pages
+4.  **Update documentation:**
 
-5. **Test your changes:**
+*   Update README if needed
+*   Add/update API docs
+*   Update wiki pages
+
+5.  **Test your changes:**
+
 ```bash
 # Build and run locally
 docker build -t kasa-monitor:test .
@@ -378,16 +386,18 @@ docker run -p 3000:3000 kasa-monitor:test
 
 ### Creating Pull Request
 
-1. **Push your branch:**
+1.  **Push your branch:**
+
 ```bash
 git push origin feature/your-feature-name
 ```
 
-2. **Open PR on GitHub:**
-- Go to https://github.com/xante8088/kasa-monitor
-- Click "Pull requests" → "New pull request"
-- Select your branch
-- Fill out the PR template
+2.  **Open PR on GitHub:**
+
+*   Go to https://github.com/xante8088/kasa-monitor
+*   Click "Pull requests" → "New pull request"
+*   Select your branch
+*   Fill out the PR template
 
 ### PR Template
 
@@ -424,19 +434,20 @@ Fixes #123
 
 ### Code Review Process
 
-1. **Automated Checks:**
-   - CI/CD pipeline runs tests
-   - Code coverage verification
-   - Linting checks
+1.  **Automated Checks:**
+    *   CI/CD pipeline runs tests
+    *   Code coverage verification
+    *   Linting checks
 
-2. **Review Criteria:**
-   - Code quality and style
-   - Test coverage
-   - Documentation
-   - Performance impact
-   - Security considerations
+2.  **Review Criteria:**
+    *   Code quality and style
+    *   Test coverage
+    *   Documentation
+    *   Performance impact
+    *   Security considerations
 
-3. **Addressing Feedback:**
+3.  **Addressing Feedback:**
+
 ```bash
 # Make requested changes
 git add .
@@ -449,47 +460,50 @@ git push origin feature/your-feature-name
 ### Bug Reports
 
 Create an issue with:
-- Clear title and description
-- Steps to reproduce
-- Expected vs actual behavior
-- Environment details
-- Logs/screenshots
+
+*   Clear title and description
+*   Steps to reproduce
+*   Expected vs actual behavior
+*   Environment details
+*   Logs/screenshots
 
 ### Feature Requests
 
 Create an issue with:
-- Use case description
-- Proposed solution
-- Alternative solutions
-- Implementation ideas
+
+*   Use case description
+*   Proposed solution
+*   Alternative solutions
+*   Implementation ideas
 
 ### Security Issues
 
 **DO NOT** create public issues for security vulnerabilities!
 
-Email: security@[project-domain]
+Email: security@\[project-domain]
 
 Include:
-- Description of vulnerability
-- Steps to reproduce
-- Impact assessment
-- Suggested fix if available
+
+*   Description of vulnerability
+*   Steps to reproduce
+*   Impact assessment
+*   Suggested fix if available
 
 ### Documentation
 
-- Fix typos and grammar
-- Improve clarity
-- Add examples
-- Update outdated information
-- Translate documentation
+*   Fix typos and grammar
+*   Improve clarity
+*   Add examples
+*   Update outdated information
+*   Translate documentation
 
 ### Code Contributions
 
-- Bug fixes
-- New features
-- Performance improvements
-- Code refactoring
-- Test additions
+*   Bug fixes
+*   New features
+*   Performance improvements
+*   Code refactoring
+*   Test additions
 
 ## Development Guidelines
 
@@ -564,25 +578,26 @@ except Exception as e:
 
 ### Code of Conduct
 
-- Be respectful and inclusive
-- Welcome newcomers
-- Provide constructive feedback
-- Focus on what's best for the community
-- Show empathy towards others
+*   Be respectful and inclusive
+*   Welcome newcomers
+*   Provide constructive feedback
+*   Focus on what's best for the community
+*   Show empathy towards others
 
 ### Getting Help
 
-- **Discord**: [Join our server](https://discord.gg/kasamonitor)
-- **Discussions**: GitHub Discussions
-- **Issues**: GitHub Issues
-- **Email**: support@[project-domain]
+*   **Discord**: [Join our server](https://discord.gg/kasamonitor)
+*   **Discussions**: GitHub Discussions
+*   **Issues**: GitHub Issues
+*   **Email**: support@\[project-domain]
 
 ### Recognition
 
 Contributors are recognized in:
-- CONTRIBUTORS.md file
-- Release notes
-- Project documentation
+
+*   CONTRIBUTORS.md file
+*   Release notes
+*   Project documentation
 
 ## License
 
@@ -590,14 +605,14 @@ By contributing, you agree that your contributions will be licensed under the sa
 
 ## Related Pages
 
-- [Development Setup](Development-Setup) - Detailed setup guide
-- [Architecture Overview](Architecture-Overview) - System architecture
-- [API Documentation](API-Documentation) - API reference
-- [Common Issues](Common-Issues) - Troubleshooting guide
+*   [Development Setup](Development-Setup) - Detailed setup guide
+*   [Architecture Overview](Architecture-Overview) - System architecture
+*   [API Documentation](API-Documentation) - API reference
+*   [Common Issues](Common-Issues) - Troubleshooting guide
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

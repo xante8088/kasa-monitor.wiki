@@ -18,9 +18,10 @@ Example:
 ```
 
 **When to use:**
-- Your utility charges a flat rate
-- Simplified cost tracking
-- No time-based variations
+
+*   Your utility charges a flat rate
+*   Simplified cost tracking
+*   No time-based variations
 
 ### Time-of-Use (TOU) Rates
 
@@ -38,9 +39,10 @@ Example:
 ```
 
 **When to use:**
-- Utility offers TOU pricing
-- Ability to shift usage
-- Save money by timing usage
+
+*   Utility offers TOU pricing
+*   Ability to shift usage
+*   Save money by timing usage
 
 ### Tiered/Block Rates
 
@@ -59,9 +61,10 @@ Example (750 kWh total):
 ```
 
 **When to use:**
-- Progressive rate structure
-- Incentivizes conservation
-- Common in many regions
+
+*   Progressive rate structure
+*   Incentivizes conservation
+*   Common in many regions
 
 ### Seasonal Rates
 
@@ -84,72 +87,66 @@ With TOU overlay:
 
 ### Accessing Rate Settings
 
-1. Click Settings (⚙️) in header
-2. Select "Electricity Rates"
-3. Choose your rate structure
-4. Enter rate details
-5. Save configuration
+1.  Click Settings (⚙️) in header
+2.  Select "Electricity Rates"
+3.  Choose your rate structure
+4.  Enter rate details
+5.  Save configuration
 
 ### Simple Rate Setup
 
-```
-1. Select "Simple/Flat Rate"
-2. Enter rate per kWh: [0.12]
-3. Select currency: [USD]
-4. Add taxes/fees: [8.5%] (optional)
-5. Click "Save"
-```
+    1. Select "Simple/Flat Rate"
+    2. Enter rate per kWh: [0.12]
+    3. Select currency: [USD]
+    4. Add taxes/fees: [8.5%] (optional)
+    5. Click "Save"
 
 ### Time-of-Use Setup
 
-```
-1. Select "Time-of-Use"
-2. Define time periods:
-   
-   Peak Hours:
-   - Start: [06:00]
-   - End: [22:00]
-   - Rate: [0.15]
-   - Days: [Mon-Fri]
-   
-   Off-Peak Hours:
-   - Start: [22:00]
-   - End: [06:00]
-   - Rate: [0.08]
-   - Days: [Mon-Sun]
-   
-   Weekend Rate:
-   - Rate: [0.10]
-   - Days: [Sat-Sun]
-   
-3. Click "Save"
-```
+    1. Select "Time-of-Use"
+    2. Define time periods:
+       
+       Peak Hours:
+       - Start: [06:00]
+       - End: [22:00]
+       - Rate: [0.15]
+       - Days: [Mon-Fri]
+       
+       Off-Peak Hours:
+       - Start: [22:00]
+       - End: [06:00]
+       - Rate: [0.08]
+       - Days: [Mon-Sun]
+       
+       Weekend Rate:
+       - Rate: [0.10]
+       - Days: [Sat-Sun]
+       
+    3. Click "Save"
 
 ### Tiered Rate Setup
 
-```
-1. Select "Tiered/Block"
-2. Configure tiers:
-   
-   Tier 1:
-   - From: [0] kWh
-   - To: [500] kWh
-   - Rate: [0.10]
-   
-   Tier 2:
-   - From: [501] kWh
-   - To: [1000] kWh
-   - Rate: [0.12]
-   
-   Tier 3:
-   - From: [1001] kWh
-   - To: [Unlimited]
-   - Rate: [0.15]
-   
-3. Billing cycle: [Monthly]
-4. Reset day: [1st]
-5. Click "Save"
-```
+    1. Select "Tiered/Block"
+    2. Configure tiers:
+       
+       Tier 1:
+       - From: [0] kWh
+       - To: [500] kWh
+       - Rate: [0.10]
+       
+       Tier 2:
+       - From: [501] kWh
+       - To: [1000] kWh
+       - Rate: [0.12]
+       
+       Tier 3:
+       - From: [1001] kWh
+       - To: [Unlimited]
+       - Rate: [0.15]
+       
+    3. Billing cycle: [Monthly]
+    4. Reset day: [1st]
+    5. Click "Save"
 
 ## Advanced Configuration
 
@@ -254,35 +251,33 @@ History: 30 days
 
 Locate on your bill:
 
-```
-Your Electric Charges:
-Generation: $0.0654/kWh
-Transmission: $0.0234/kWh
-Distribution: $0.0298/kWh
-Other: $0.0014/kWh
-━━━━━━━━━━━━━━━━━━
-Total: $0.12/kWh
-```
+    Your Electric Charges:
+    Generation: $0.0654/kWh
+    Transmission: $0.0234/kWh
+    Distribution: $0.0298/kWh
+    Other: $0.0014/kWh
+    ━━━━━━━━━━━━━━━━━━
+    Total: $0.12/kWh
 
 ### Utility Website
 
 Steps to find rates:
 
-1. Visit utility website
-2. Search "electric rates" or "tariffs"
-3. Find residential rates
-4. Look for rate schedule (PDF)
-5. Note your rate plan name
+1.  Visit utility website
+2.  Search "electric rates" or "tariffs"
+3.  Find residential rates
+4.  Look for rate schedule (PDF)
+5.  Note your rate plan name
 
 ### Common Utilities
 
 Quick links to major utilities:
 
-- [PG&E](https://www.pge.com/tariffs/)
-- [ConEd](https://www.coned.com/rates)
-- [ComEd](https://www.comed.com/rates)
-- [Duke Energy](https://www.duke-energy.com/rates)
-- [FPL](https://www.fpl.com/rates)
+*   [PG\&E](https://www.pge.com/tariffs/)
+*   [ConEd](https://www.coned.com/rates)
+*   [ComEd](https://www.comed.com/rates)
+*   [Duke Energy](https://www.duke-energy.com/rates)
+*   [FPL](https://www.fpl.com/rates)
 
 ## Rate Comparison
 
@@ -290,31 +285,29 @@ Quick links to major utilities:
 
 Compare different plans:
 
-```
-Current: Flat Rate
-  Monthly Cost: $120
-  
-Option 1: TOU
-  If shift 30% to off-peak: $108
-  Savings: $12/month
-  
-Option 2: Tiered
-  At current usage: $115
-  Savings: $5/month
-```
+    Current: Flat Rate
+      Monthly Cost: $120
+      
+    Option 1: TOU
+      If shift 30% to off-peak: $108
+      Savings: $12/month
+      
+    Option 2: Tiered
+      At current usage: $115
+      Savings: $5/month
 
 ### Optimization Calculator
 
 Built-in tool calculates:
 
-1. Best rate for your usage
-2. Potential savings
-3. Required behavior changes
-4. Break-even points
+1.  Best rate for your usage
+2.  Potential savings
+3.  Required behavior changes
+4.  Break-even points
 
 ## Examples by Region
 
-### California (PG&E)
+### California (PG\&E)
 
 ```yaml
 Plan: TOU-C
@@ -350,29 +343,27 @@ Taxes: ~8%
 
 When to update:
 
-- Utility rate change (usually annual)
-- Plan change
-- Seasonal transitions
-- Moving to new location
+*   Utility rate change (usually annual)
+*   Plan change
+*   Seasonal transitions
+*   Moving to new location
 
 How to update:
 
-1. Go to Settings → Electricity Rates
-2. Click "Edit Current Rate"
-3. Update values
-4. Set effective date
-5. Save changes
+1.  Go to Settings → Electricity Rates
+2.  Click "Edit Current Rate"
+3.  Update values
+4.  Set effective date
+5.  Save changes
 
 ### Rate History
 
 Track rate changes:
 
-```
-History:
-2024-01-01: $0.11/kWh → $0.12/kWh
-2023-06-01: TOU implemented
-2023-01-01: $0.10/kWh → $0.11/kWh
-```
+    History:
+    2024-01-01: $0.11/kWh → $0.12/kWh
+    2023-06-01: TOU implemented
+    2023-01-01: $0.10/kWh → $0.11/kWh
 
 ### Multiple Rates
 
@@ -397,22 +388,25 @@ Location 3 (Rental):
 ### Common Issues
 
 **Costs don't match bill:**
-1. Check rate configuration
-2. Verify billing period alignment
-3. Include all taxes/fees
-4. Check for proration
+
+1.  Check rate configuration
+2.  Verify billing period alignment
+3.  Include all taxes/fees
+4.  Check for proration
 
 **TOU not calculating correctly:**
-1. Verify time zone setting
-2. Check peak hour definition
-3. Confirm weekday/weekend rules
-4. Review holiday schedule
+
+1.  Verify time zone setting
+2.  Check peak hour definition
+3.  Confirm weekday/weekend rules
+4.  Review holiday schedule
 
 **Tiered rates wrong:**
-1. Check tier boundaries
-2. Verify reset date
-3. Confirm cumulative calculation
-4. Check billing cycle
+
+1.  Check tier boundaries
+2.  Verify reset date
+3.  Confirm cumulative calculation
+4.  Check billing cycle
 
 ### Rate Validation
 
@@ -420,7 +414,7 @@ Test your configuration:
 
 ```bash
 # API test
-curl -X POST http://localhost:8000/api/rates/test \
+curl -X POST http://localhost:5272/api/rates/test \
   -H "Content-Type: application/json" \
   -d '{
     "kwh": 750,
@@ -433,21 +427,23 @@ curl -X POST http://localhost:8000/api/rates/test \
 
 ## Best Practices
 
-1. **Accuracy**: Use exact rates from bill
-2. **Updates**: Check rates quarterly
-3. **Documentation**: Save rate schedules
-4. **Validation**: Compare with actual bills
-5. **Optimization**: Review usage patterns
+1.  **Accuracy**: Use exact rates from bill
+2.  **Updates**: Check rates quarterly
+3.  **Documentation**: Save rate schedules
+4.  **Validation**: Compare with actual bills
+5.  **Optimization**: Review usage patterns
 
 ## API Configuration
 
 ### Get Current Rates
+
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
-  http://localhost:8000/api/rates
+  http://localhost:5272/api/rates
 ```
 
 ### Update Rates
+
 ```bash
 curl -X POST -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
@@ -462,25 +458,25 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
       "tier3_rate": 0.15
     }
   }' \
-  http://localhost:8000/api/rates
+  http://localhost:5272/api/rates
 ```
 
 ## Related Pages
 
-- [Cost Analysis](Cost-Analysis) - Using rate data
-- [Energy Monitoring](Energy-Monitoring) - Consumption tracking
-- [Dashboard Overview](Dashboard-Overview) - Cost display
-- [API Documentation](API-Documentation) - Rate endpoints
+*   [Cost Analysis](Cost-Analysis) - Using rate data
+*   [Energy Monitoring](Energy-Monitoring) - Consumption tracking
+*   [Dashboard Overview](Dashboard-Overview) - Cost display
+*   [API Documentation](API-Documentation) - Rate endpoints
 
 ## Resources
 
-- [EIA Electricity Data](https://www.eia.gov/electricity/)
-- [OpenEI Utility Rates](https://openei.org/wiki/Utility_Rate_Database)
-- [Energy.gov Rate Info](https://www.energy.gov/rates)
+*   [EIA Electricity Data](https://www.eia.gov/electricity/)
+*   [OpenEI Utility Rates](https://openei.org/wiki/Utility_Rate_Database)
+*   [Energy.gov Rate Info](https://www.energy.gov/rates)
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

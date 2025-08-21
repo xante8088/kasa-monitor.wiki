@@ -17,15 +17,17 @@ Complete guide to Docker network modes and device discovery configuration.
 Container shares host's network stack directly.
 
 **Pros:**
-- ✅ Full device discovery
-- ✅ Simple setup
-- ✅ Best performance
-- ✅ No NAT overhead
+
+*   ✅ Full device discovery
+*   ✅ Simple setup
+*   ✅ Best performance
+*   ✅ No NAT overhead
 
 **Cons:**
-- ❌ No network isolation
-- ❌ Port conflicts possible
-- ❌ Linux only (no Docker Desktop)
+
+*   ❌ No network isolation
+*   ❌ Port conflicts possible
+*   ❌ Linux only (no Docker Desktop)
 
 ### Configuration
 
@@ -83,15 +85,17 @@ print(f'Found {len(devices)} devices')
 Container gets its own MAC address and IP on the LAN.
 
 **Pros:**
-- ✅ Full discovery support
-- ✅ Network isolation
-- ✅ Real LAN IP address
-- ✅ Direct device communication
+
+*   ✅ Full discovery support
+*   ✅ Network isolation
+*   ✅ Real LAN IP address
+*   ✅ Direct device communication
 
 **Cons:**
-- ❌ Complex setup
-- ❌ Requires network knowledge
-- ❌ Host cannot access container directly
+
+*   ❌ Complex setup
+*   ❌ Requires network knowledge
+*   ❌ Host cannot access container directly
 
 ### Configuration
 
@@ -186,9 +190,7 @@ sudo ip route add 192.168.1.100 dev macvlan-host
 
 ### Access Application
 
-```
-http://192.168.1.100:3000  # Container's IP
-```
+    http://192.168.1.100:3000  # Container's IP
 
 ## Bridge Network Mode
 
@@ -197,15 +199,17 @@ http://192.168.1.100:3000  # Container's IP
 Default Docker networking with NAT.
 
 **Pros:**
-- ✅ Maximum isolation
-- ✅ Simple port mapping
-- ✅ Works everywhere
-- ✅ Most secure
+
+*   ✅ Maximum isolation
+*   ✅ Simple port mapping
+*   ✅ Works everywhere
+*   ✅ Most secure
 
 **Cons:**
-- ❌ No automatic discovery
-- ❌ Requires manual device entry
-- ❌ Cannot see UDP broadcasts
+
+*   ❌ No automatic discovery
+*   ❌ Requires manual device entry
+*   ❌ Cannot see UDP broadcasts
 
 ### Configuration
 
@@ -220,7 +224,7 @@ services:
     container_name: kasa-monitor
     ports:
       - "3000:3000"  # Frontend
-      - "8000:8000"  # API
+      - "5272:5272"  # API
     networks:
       - kasa-network
     volumes:
@@ -244,7 +248,8 @@ networks:
 
 Since discovery doesn't work in bridge mode:
 
-1. **Find device IPs** (from host machine):
+1.  **Find device IPs** (from host machine):
+
 ```bash
 # Scan network
 nmap -sn 192.168.1.0/24
@@ -253,12 +258,12 @@ nmap -sn 192.168.1.0/24
 arp -a | grep -i "tp-link"
 ```
 
-2. **Add devices manually**:
-   - Open web interface
-   - Settings → Device Management
-   - Click "Add Device Manually"
-   - Enter IP address
-   - Save
+2.  **Add devices manually**:
+    *   Open web interface
+    *   Settings → Device Management
+    *   Click "Add Device Manually"
+    *   Enter IP address
+    *   Save
 
 ### Bridge Mode Workarounds
 
@@ -315,7 +320,7 @@ services:
 sudo ufw allow 9999/udp
 
 # Allow API access
-sudo ufw allow 8000/tcp
+sudo ufw allow 5272/tcp
 
 # Allow web interface
 sudo ufw allow 3000/tcp
@@ -338,22 +343,20 @@ sudo iptables -A FORWARD -i eth0 -o eth0.10 -m state --state ESTABLISHED,RELATED
 
 Best practice setup:
 
-```
-Main Network: 192.168.1.0/24
-  - Computers
-  - Phones
-  - Kasa Monitor Server
+    Main Network: 192.168.1.0/24
+      - Computers
+      - Phones
+      - Kasa Monitor Server
 
-IoT Network: 192.168.10.0/24
-  - Smart plugs
-  - Smart bulbs
-  - Smart switches
+    IoT Network: 192.168.10.0/24
+      - Smart plugs
+      - Smart bulbs
+      - Smart switches
 
-Rules:
-  - IoT cannot access main
-  - Main can access IoT
-  - IoT cannot access internet (optional)
-```
+    Rules:
+      - IoT cannot access main
+      - Main can access IoT
+      - IoT cannot access internet (optional)
 
 ## Troubleshooting
 
@@ -487,55 +490,53 @@ services:
 
 ### For Home Use
 
-1. Use **host mode** for simplicity
-2. Enable firewall
-3. Regular updates
-4. Monitor logs
+1.  Use **host mode** for simplicity
+2.  Enable firewall
+3.  Regular updates
+4.  Monitor logs
 
 ### For Production
 
-1. Use **macvlan** for isolation
-2. Implement VLANs
-3. Set up monitoring
-4. Document IP assignments
+1.  Use **macvlan** for isolation
+2.  Implement VLANs
+3.  Set up monitoring
+4.  Document IP assignments
 
 ### For Development
 
-1. Use **bridge mode**
-2. Manual device entry
-3. Mock devices for testing
-4. Version control configs
+1.  Use **bridge mode**
+2.  Manual device entry
+3.  Mock devices for testing
+4.  Version control configs
 
 ## Quick Decision Guide
 
-```
-Need automatic discovery?
-  ├─ Yes
-  │   ├─ Need isolation?
-  │   │   ├─ Yes → Macvlan
-  │   │   └─ No → Host
-  │   └─ Linux?
-  │       ├─ Yes → Host
-  │       └─ No → Macvlan
-  └─ No → Bridge (with manual entry)
-```
+    Need automatic discovery?
+      ├─ Yes
+      │   ├─ Need isolation?
+      │   │   ├─ Yes → Macvlan
+      │   │   └─ No → Host
+      │   └─ Linux?
+      │       ├─ Yes → Host
+      │       └─ No → Macvlan
+      └─ No → Bridge (with manual entry)
 
 ## Related Pages
 
-- [Installation](Installation) - Initial setup
-- [Device Management](Device-Management) - Adding devices
-- [Docker Deployment](Docker-Deployment) - Container management
-- [Security Guide](Security-Guide) - Security best practices
+*   [Installation](Installation) - Initial setup
+*   [Device Management](Device-Management) - Adding devices
+*   [Docker Deployment](Docker-Deployment) - Container management
+*   [Security Guide](Security-Guide) - Security best practices
 
 ## Resources
 
-- [Docker Networking](https://docs.docker.com/network/)
-- [Macvlan Documentation](https://docs.docker.com/network/macvlan/)
-- [Network Troubleshooting](https://docs.docker.com/network/troubleshooting/)
+*   [Docker Networking](https://docs.docker.com/network/)
+*   [Macvlan Documentation](https://docs.docker.com/network/macvlan/)
+*   [Network Troubleshooting](https://docs.docker.com/network/troubleshooting/)
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

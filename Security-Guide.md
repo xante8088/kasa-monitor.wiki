@@ -4,43 +4,42 @@ Comprehensive security best practices and hardening guide for Kasa Monitor.
 
 ## Security Overview
 
-```
-┌─────────────────────────────────────┐
-│         Security Layers             │
-├─────────────────────────────────────┤
-│  1. Network Security (Firewall)     │
-│  2. Container Security (Docker)     │
-│  3. Application Security (Auth)     │
-│  4. Data Security (Encryption)      │
-│  5. Access Control (RBAC)          │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │         Security Layers             │
+    ├─────────────────────────────────────┤
+    │  1. Network Security (Firewall)     │
+    │  2. Container Security (Docker)     │
+    │  3. Application Security (Auth)     │
+    │  4. Data Security (Encryption)      │
+    │  5. Access Control (RBAC)          │
+    └─────────────────────────────────────┘
 
 ## Quick Security Checklist
 
 ### Essential Security ✅
 
-- [ ] Change default admin password
-- [ ] Enable HTTPS/SSL
-- [ ] Configure firewall rules
-- [ ] Use strong passwords
-- [ ] Regular updates
-- [ ] Backup data
+*   \[ ] Change default admin password
+*   \[ ] Enable HTTPS/SSL
+*   \[ ] Configure firewall rules
+*   \[ ] Use strong passwords
+*   \[ ] Regular updates
+*   \[ ] Backup data
 
 ### Recommended Security 🛡️
 
-- [ ] Network isolation (VLAN)
-- [ ] Fail2ban configuration
-- [ ] API rate limiting
-- [ ] Audit logging
-- [ ] Security scanning
-- [ ] Intrusion detection
+*   \[ ] Network isolation (VLAN)
+*   \[ ] Fail2ban configuration
+*   \[ ] API rate limiting
+*   \[ ] Audit logging
+*   \[ ] Security scanning
+*   \[ ] Intrusion detection
 
 ## Network Security
 
 ### Firewall Configuration
 
 **UFW (Ubuntu/Debian):**
+
 ```bash
 # Basic rules
 sudo ufw default deny incoming
@@ -51,17 +50,18 @@ sudo ufw allow 22/tcp
 
 # Allow Kasa Monitor
 sudo ufw allow 3000/tcp  # Web interface
-sudo ufw allow 8000/tcp  # API
+sudo ufw allow 5272/tcp  # API
 
 # Allow from specific network only
 sudo ufw allow from 192.168.1.0/24 to any port 3000
-sudo ufw allow from 192.168.1.0/24 to any port 8000
+sudo ufw allow from 192.168.1.0/24 to any port 5272
 
 # Enable firewall
 sudo ufw enable
 ```
 
 **iptables:**
+
 ```bash
 # Drop all by default
 iptables -P INPUT DROP
@@ -76,7 +76,7 @@ iptables -A INPUT -i lo -j ACCEPT
 
 # Allow Kasa Monitor from LAN only
 iptables -A INPUT -s 192.168.1.0/24 -p tcp --dport 3000 -j ACCEPT
-iptables -A INPUT -s 192.168.1.0/24 -p tcp --dport 8000 -j ACCEPT
+iptables -A INPUT -s 192.168.1.0/24 -p tcp --dport 5272 -j ACCEPT
 
 # Save rules
 iptables-save > /etc/iptables/rules.v4
@@ -85,6 +85,7 @@ iptables-save > /etc/iptables/rules.v4
 ### Network Isolation
 
 **VLAN Configuration:**
+
 ```yaml
 # Separate networks
 Main Network: 192.168.1.0/24
@@ -100,6 +101,7 @@ Management VLAN: 192.168.99.0/24
 ```
 
 **Docker Network Isolation:**
+
 ```yaml
 networks:
   frontend:
@@ -113,6 +115,7 @@ networks:
 ### VPN Access
 
 **WireGuard Setup:**
+
 ```bash
 # Install WireGuard
 sudo apt install wireguard
@@ -141,6 +144,7 @@ sudo wg-quick up wg0
 ### Docker Security
 
 **Secure Dockerfile:**
+
 ```dockerfile
 # Run as non-root user
 USER appuser:appuser
@@ -160,6 +164,7 @@ CAP_ADD:
 ```
 
 **Docker Compose Security:**
+
 ```yaml
 services:
   kasa-monitor:
@@ -176,6 +181,7 @@ services:
 ### Container Scanning
 
 **Docker Scout:**
+
 ```bash
 # Scan for vulnerabilities
 docker scout cves kasa-monitor:latest
@@ -185,6 +191,7 @@ docker scout recommendations kasa-monitor:latest
 ```
 
 **Trivy:**
+
 ```bash
 # Install Trivy
 brew install aquasecurity/trivy/trivy
@@ -215,6 +222,7 @@ deploy:
 ### CORS Configuration
 
 **Environment-Based CORS:**
+
 ```bash
 # Set allowed origins in .env file
 CORS_ALLOWED_ORIGINS=http://localhost:3000,https://yourdomain.com
@@ -224,14 +232,16 @@ ENVIRONMENT=production
 ```
 
 The application uses `security_fixes/critical/cors_fix.py` for secure CORS handling:
-- Validates origins against whitelist
-- Supports pattern matching for subdomains
-- Blocks wildcard origins in production
-- Logs CORS violations for security monitoring
+
+*   Validates origins against whitelist
+*   Supports pattern matching for subdomains
+*   Blocks wildcard origins in production
+*   Logs CORS violations for security monitoring
 
 ### File Upload Security
 
 **Upload Validation:**
+
 ```bash
 # Configure in environment
 MAX_UPLOAD_SIZE_MB=10
@@ -240,22 +250,25 @@ REQUIRE_PLUGIN_SIGNATURES=true
 ```
 
 The application uses `security_fixes/critical/file_upload_security.py`:
-- File type validation (extension and MIME type)
-- Size limits enforcement
-- Quarantine system for suspicious files
-- Virus scanning integration (when available)
-- Content validation for specific file types
-- Secure filename sanitization
+
+*   File type validation (extension and MIME type)
+*   Size limits enforcement
+*   Quarantine system for suspicious files
+*   Virus scanning integration (when available)
+*   Content validation for specific file types
+*   Secure filename sanitization
 
 **Quarantine System:**
-- Uploaded files are first placed in quarantine
-- Validation checks are performed
-- Only validated files are moved to final destination
-- Failed validations are logged and files deleted
+
+*   Uploaded files are first placed in quarantine
+*   Validation checks are performed
+*   Only validated files are moved to final destination
+*   Failed validations are logged and files deleted
 
 ### Authentication
 
 **Strong Password Policy:**
+
 ```python
 # Requirements
 MIN_LENGTH = 12
@@ -267,6 +280,7 @@ MAX_AGE_DAYS = 90
 ```
 
 **Password Hashing:**
+
 ```python
 # Using bcrypt (current implementation)
 import bcrypt
@@ -283,6 +297,7 @@ bcrypt.checkpw(password.encode('utf-8'), hashed)
 ### JWT Configuration
 
 **Secure JWT Settings:**
+
 ```python
 # Strong secret key with automatic rotation support
 # The system now uses jwt_secret_manager.py for secure key management
@@ -301,11 +316,13 @@ ALGORITHM = "HS256"  # Consider RS256 for production
 
 **Key Rotation:**
 The application now supports JWT key rotation with grace periods:
-- Keys are stored securely in `data/jwt_secrets.json` with 600 permissions
-- Old keys are retained for validation during rotation
-- Automatic rotation can be triggered via API (admin only)
+
+*   Keys are stored securely in `data/jwt_secrets.json` with 600 permissions
+*   Old keys are retained for validation during rotation
+*   Automatic rotation can be triggered via API (admin only)
 
 **Token Storage:**
+
 ```javascript
 // Store in httpOnly cookie (more secure)
 document.cookie = `token=${token}; HttpOnly; Secure; SameSite=Strict`;
@@ -331,6 +348,7 @@ SESSION_TIMEOUT = 1800  # 30 minutes
 ### Using Let's Encrypt
 
 **Certbot Setup:**
+
 ```bash
 # Install Certbot
 sudo apt install certbot
@@ -343,6 +361,7 @@ sudo certbot certonly --standalone \
 ```
 
 **Docker Compose with SSL:**
+
 ```yaml
 services:
   nginx:
@@ -357,6 +376,7 @@ services:
 ```
 
 **Nginx Configuration:**
+
 ```nginx
 server {
     listen 443 ssl http2;
@@ -413,6 +433,7 @@ openssl dhparam -out /app/ssl/dhparam.pem 2048
 ### Role-Based Access Control (RBAC)
 
 **Role Definitions:**
+
 ```python
 ROLES = {
     'admin': [
@@ -441,6 +462,7 @@ ROLES = {
 ### API Security
 
 **Rate Limiting:**
+
 ```python
 from slowapi import Limiter
 from slowapi.util import get_remote_address
@@ -457,6 +479,7 @@ async def get_devices():
 ```
 
 **API Key Authentication:**
+
 ```python
 API_KEY_HEADER = "X-API-Key"
 
@@ -471,6 +494,7 @@ async def verify_api_key(api_key: str = Header(...)):
 ### Database Encryption
 
 **SQLite Encryption:**
+
 ```python
 # Using SQLCipher
 import sqlcipher3
@@ -480,6 +504,7 @@ conn.execute("PRAGMA key = 'your-encryption-key'")
 ```
 
 **Backup Encryption:**
+
 ```bash
 # Encrypt backup
 openssl enc -aes-256-cbc -salt \
@@ -497,6 +522,7 @@ openssl enc -aes-256-cbc -d \
 ### Sensitive Data Handling
 
 **Environment Variables:**
+
 ```bash
 # Never commit .env files
 echo ".env" >> .gitignore
@@ -515,12 +541,14 @@ ansible-vault encrypt config.yml
 ```
 
 **Database Credentials:**
-- InfluxDB credentials now use environment variables
-- No hardcoded passwords in docker-compose.yml
-- Passwords are loaded from .env files
-- Production deployments should use Docker secrets or external secret management
+
+*   InfluxDB credentials now use environment variables
+*   No hardcoded passwords in docker-compose.yml
+*   Passwords are loaded from .env files
+*   Production deployments should use Docker secrets or external secret management
 
 **Secrets Management:**
+
 ```yaml
 # docker-compose with secrets
 secrets:
@@ -541,6 +569,7 @@ services:
 ### Audit Logging
 
 **Application Logs:**
+
 ```python
 import logging
 from datetime import datetime
@@ -561,11 +590,12 @@ class AuditLogger:
 ### Intrusion Detection
 
 **Fail2ban Configuration:**
+
 ```ini
 # /etc/fail2ban/jail.local
 [kasa-monitor]
 enabled = true
-port = 3000,8000
+port = 3000,5272
 filter = kasa-monitor
 logpath = /var/log/kasa-monitor/access.log
 maxretry = 5
@@ -580,6 +610,7 @@ ignoreregex =
 ### Security Monitoring
 
 **Prometheus Metrics:**
+
 ```python
 from prometheus_client import Counter, Histogram
 
@@ -591,24 +622,27 @@ api_latency = Histogram('api_latency_seconds', 'API latency')
 ## Security Hardening Checklist
 
 ### Initial Setup
-- [ ] Change default passwords
-- [ ] Create non-admin users
-- [ ] Configure firewall
-- [ ] Enable HTTPS
-- [ ] Set up backups
+
+*   \[ ] Change default passwords
+*   \[ ] Create non-admin users
+*   \[ ] Configure firewall
+*   \[ ] Enable HTTPS
+*   \[ ] Set up backups
 
 ### Ongoing Security
-- [ ] Regular updates
-- [ ] Security scanning
-- [ ] Log monitoring
-- [ ] Access reviews
-- [ ] Penetration testing
+
+*   \[ ] Regular updates
+*   \[ ] Security scanning
+*   \[ ] Log monitoring
+*   \[ ] Access reviews
+*   \[ ] Penetration testing
 
 ### Incident Response
-- [ ] Incident plan documented
-- [ ] Backup restoration tested
-- [ ] Contact list updated
-- [ ] Recovery procedures ready
+
+*   \[ ] Incident plan documented
+*   \[ ] Backup restoration tested
+*   \[ ] Contact list updated
+*   \[ ] Recovery procedures ready
 
 ## Vulnerability Management
 
@@ -634,10 +668,10 @@ nmap -sV localhost
 
 ### Update Schedule
 
-- **Critical**: Within 24 hours
-- **High**: Within 7 days
-- **Medium**: Within 30 days
-- **Low**: Next maintenance window
+*   **Critical**: Within 24 hours
+*   **High**: Within 7 days
+*   **Medium**: Within 30 days
+*   **Low**: Next maintenance window
 
 ## Reporting Security Issues
 
@@ -645,54 +679,54 @@ nmap -sV localhost
 
 If you discover a security vulnerability:
 
-1. **DO NOT** create public issue
-2. Email: security@[project-domain]
-3. Include:
-   - Description
-   - Steps to reproduce
-   - Impact assessment
-   - Suggested fix
+1.  **DO NOT** create public issue
+2.  Email: security@\[project-domain]
+3.  Include:
+    *   Description
+    *   Steps to reproduce
+    *   Impact assessment
+    *   Suggested fix
 
 ### Security Response
 
-- **Acknowledgment**: Within 48 hours
-- **Assessment**: Within 7 days
-- **Fix timeline**: Based on severity
-- **Disclosure**: After patch released
+*   **Acknowledgment**: Within 48 hours
+*   **Assessment**: Within 7 days
+*   **Fix timeline**: Based on severity
+*   **Disclosure**: After patch released
 
 ## Compliance
 
 ### Standards
 
-- OWASP Top 10
-- CIS Docker Benchmark
-- NIST Cybersecurity Framework
-- ISO 27001 principles
+*   OWASP Top 10
+*   CIS Docker Benchmark
+*   NIST Cybersecurity Framework
+*   ISO 27001 principles
 
 ### Privacy
 
-- GDPR compliance (EU)
-- CCPA compliance (California)
-- Data minimization
-- Right to deletion
+*   GDPR compliance (EU)
+*   CCPA compliance (California)
+*   Data minimization
+*   Right to deletion
 
 ## Related Pages
 
-- [Installation](Installation) - Secure installation
-- [Docker Deployment](Docker-Deployment) - Container security
-- [User Management](User-Management) - Access control
-- [Backup & Recovery](Backup-Recovery) - Data protection
+*   [Installation](Installation) - Secure installation
+*   [Docker Deployment](Docker-Deployment) - Container security
+*   [User Management](User-Management) - Access control
+*   [Backup & Recovery](Backup-Recovery) - Data protection
 
 ## Resources
 
-- [OWASP Security Guide](https://owasp.org)
-- [Docker Security](https://docs.docker.com/security/)
-- [NIST Cybersecurity](https://www.nist.gov/cybersecurity)
-- [CIS Benchmarks](https://www.cisecurity.org)
+*   [OWASP Security Guide](https://owasp.org)
+*   [Docker Security](https://docs.docker.com/security/)
+*   [NIST Cybersecurity](https://www.nist.gov/cybersecurity)
+*   [CIS Benchmarks](https://www.cisecurity.org)
 
----
+***
 
-**Document Version:** 1.1.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.1.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Added JWT secret management, CORS security, file upload security, and database credential security sections

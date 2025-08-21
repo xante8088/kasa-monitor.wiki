@@ -4,19 +4,17 @@ Complete guide for deploying Kasa Monitor with Docker in production environments
 
 ## Deployment Overview
 
-```
-┌────────────────────────────────────┐
-│     Production Architecture        │
-├────────────────────────────────────┤
-│  Load Balancer (Nginx/Traefik)     │
-│           ↓                        │
-│  Kasa Monitor Container            │
-│           ↓                        │
-│  Database (SQLite/InfluxDB)        │
-│           ↓                        │
-│  Persistent Volumes                │
-└────────────────────────────────────┘
-```
+    ┌────────────────────────────────────┐
+    │     Production Architecture        │
+    ├────────────────────────────────────┤
+    │  Load Balancer (Nginx/Traefik)     │
+    │           ↓                        │
+    │  Kasa Monitor Container            │
+    │           ↓                        │
+    │  Database (SQLite/InfluxDB)        │
+    │           ↓                        │
+    │  Persistent Volumes                │
+    └────────────────────────────────────┘
 
 ## Quick Deployment
 
@@ -69,7 +67,7 @@ services:
     # Port mapping
     ports:
       - "127.0.0.1:3000:3000"  # Localhost only
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5272:5272"
     
     # Volumes
     volumes:
@@ -89,7 +87,7 @@ services:
       
     # Health check
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:5272/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -204,6 +202,7 @@ volumes:
 ### Environment Configuration
 
 **.env.production:**
+
 ```bash
 # Application
 NODE_ENV=production
@@ -331,6 +330,7 @@ docker stack deploy -c docker-stack.yml kasa-monitor
 ```
 
 **docker-stack.yml:**
+
 ```yaml
 version: '3.8'
 
@@ -371,6 +371,7 @@ configs:
 ### Kubernetes Deployment
 
 **deployment.yaml:**
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -392,7 +393,7 @@ spec:
         image: xante8088/kasa-monitor:v1.0.0
         ports:
         - containerPort: 3000
-        - containerPort: 8000
+        - containerPort: 5272
         env:
         - name: NODE_ENV
           value: "production"
@@ -406,13 +407,13 @@ spec:
         livenessProbe:
           httpGet:
             path: /health
-            port: 8000
+            port: 5272
           initialDelaySeconds: 30
           periodSeconds: 10
         readinessProbe:
           httpGet:
             path: /ready
-            port: 8000
+            port: 5272
           initialDelaySeconds: 5
           periodSeconds: 5
         volumeMounts:
@@ -465,7 +466,7 @@ server {
     }
     
     location /api {
-        proxy_pass http://localhost:8000;
+        proxy_pass http://localhost:5272;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -475,7 +476,7 @@ server {
     
     # WebSocket support
     location /ws {
-        proxy_pass http://localhost:8000;
+        proxy_pass http://localhost:5272;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -666,39 +667,43 @@ docker network inspect bridge
 ## Best Practices
 
 ### Security
-- Use specific version tags
-- Run as non-root user
-- Enable read-only filesystem
-- Use secrets management
-- Regular security scanning
+
+*   Use specific version tags
+*   Run as non-root user
+*   Enable read-only filesystem
+*   Use secrets management
+*   Regular security scanning
 
 ### Performance
-- Set resource limits
-- Use caching (Redis)
-- Optimize images
-- Monitor metrics
-- Regular maintenance
+
+*   Set resource limits
+*   Use caching (Redis)
+*   Optimize images
+*   Monitor metrics
+*   Regular maintenance
 
 ### Reliability
-- Health checks
-- Automatic restarts
-- Backup strategy
-- Monitoring alerts
-- Disaster recovery plan
+
+*   Health checks
+*   Automatic restarts
+*   Backup strategy
+*   Monitoring alerts
+*   Disaster recovery plan
 
 ## Related Pages
 
-- [Installation](Installation) - Initial setup
-- [Network Configuration](Network-Configuration) - Network modes
-- [Security Guide](Security-Guide) - Security hardening
-- [Backup & Recovery](Backup-Recovery) - Data protection
-- [Performance Tuning](Performance-Tuning) - Optimization
+*   [Installation](Installation) - Initial setup
+*   [Network Configuration](Network-Configuration) - Network modes
+*   [Security Guide](Security-Guide) - Security hardening
+*   [Backup & Recovery](Backup-Recovery) - Data protection
+*   [Performance Tuning](Performance-Tuning) - Optimization
 
 ## Security Hardening
 
 ### Critical Security Configuration
 
 **1. JWT Secret Management:**
+
 ```bash
 # Generate secure JWT secret (required for production)
 export JWT_SECRET_KEY=$(openssl rand -base64 32)
@@ -711,6 +716,7 @@ echo "JWT_SECRET_KEY=${JWT_SECRET_KEY}" >> .env.production
 ```
 
 **2. CORS Configuration:**
+
 ```bash
 # Configure allowed origins (no wildcards in production)
 CORS_ALLOWED_ORIGINS=https://yourdomain.com,https://app.yourdomain.com
@@ -718,6 +724,7 @@ ENVIRONMENT=production  # Enforces strict CORS checking
 ```
 
 **3. Database Credentials:**
+
 ```bash
 # Generate secure InfluxDB credentials
 export DOCKER_INFLUXDB_INIT_PASSWORD=$(openssl rand -base64 24)
@@ -728,6 +735,7 @@ export DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=$(openssl rand -hex 32)
 ```
 
 **4. File Upload Security:**
+
 ```yaml
 environment:
   - MAX_UPLOAD_SIZE_MB=10
@@ -761,6 +769,7 @@ secrets:
 ```
 
 **Create secrets:**
+
 ```bash
 # Create Docker secrets
 echo "$(openssl rand -base64 32)" | docker secret create jwt_secret -
@@ -770,20 +779,20 @@ echo "$(openssl rand -hex 32)" | docker secret create influx_token -
 
 ### Security Checklist
 
-- [ ] JWT_SECRET_KEY configured with secure 256-bit key
-- [ ] CORS_ALLOWED_ORIGINS restricted to your domains
-- [ ] Database passwords use environment variables
-- [ ] File upload restrictions configured
-- [ ] Container running with security_opt: no-new-privileges
-- [ ] Volumes mounted as read-only where possible
-- [ ] Network isolation configured
-- [ ] SSL/TLS certificates installed
-- [ ] Firewall rules configured
-- [ ] Regular security updates applied
+*   \[ ] JWT\_SECRET\_KEY configured with secure 256-bit key
+*   \[ ] CORS\_ALLOWED\_ORIGINS restricted to your domains
+*   \[ ] Database passwords use environment variables
+*   \[ ] File upload restrictions configured
+*   \[ ] Container running with security\_opt: no-new-privileges
+*   \[ ] Volumes mounted as read-only where possible
+*   \[ ] Network isolation configured
+*   \[ ] SSL/TLS certificates installed
+*   \[ ] Firewall rules configured
+*   \[ ] Regular security updates applied
 
----
+***
 
-**Document Version:** 1.1.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.1.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Added security hardening section with JWT, CORS, database credentials, and file upload security configurations

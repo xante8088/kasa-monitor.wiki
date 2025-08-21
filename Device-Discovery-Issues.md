@@ -4,26 +4,25 @@ Troubleshooting guide for common device discovery problems in Kasa Monitor.
 
 ## Discovery Overview
 
-```
-┌─────────────────────────────────────┐
-│     Discovery Process Flow          │
-├─────────────────────────────────────┤
-│  1. Broadcast UDP packet            │
-│  2. Listen for responses            │
-│  3. Parse device information        │
-│  4. Connect to device               │
-│  5. Add to monitoring               │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │     Discovery Process Flow          │
+    ├─────────────────────────────────────┤
+    │  1. Broadcast UDP packet            │
+    │  2. Listen for responses            │
+    │  3. Parse device information        │
+    │  4. Connect to device               │
+    │  5. Add to monitoring               │
+    └─────────────────────────────────────┘
 
 ## Common Issues
 
 ### No Devices Found
 
 **Symptoms:**
-- Discovery returns 0 devices
-- "No devices discovered" message
-- Empty device list
+
+*   Discovery returns 0 devices
+*   "No devices discovered" message
+*   Empty device list
 
 **Solutions:**
 
@@ -76,7 +75,7 @@ sudo netstat -lutn | grep 9999
 
 ```python
 # If discovery fails, add devices manually
-curl -X POST http://localhost:8000/api/devices/manual \
+curl -X POST http://localhost:5272/api/devices/manual \
   -H "Content-Type: application/json" \
   -d '{
     "ip": "192.168.1.100",
@@ -87,9 +86,10 @@ curl -X POST http://localhost:8000/api/devices/manual \
 ### Devices Found but Not Connecting
 
 **Symptoms:**
-- Devices appear in discovery
-- Connection fails
-- "Device unreachable" errors
+
+*   Devices appear in discovery
+*   Connection fails
+*   "Device unreachable" errors
 
 **Solutions:**
 
@@ -150,9 +150,10 @@ asyncio.run(check())
 ### Intermittent Discovery
 
 **Symptoms:**
-- Sometimes finds devices, sometimes doesn't
-- Inconsistent device count
-- Devices appear and disappear
+
+*   Sometimes finds devices, sometimes doesn't
+*   Inconsistent device count
+*   Devices appear and disappear
 
 **Solutions:**
 
@@ -172,7 +173,7 @@ discovery:
 # Run discovery multiple times
 for i in {1..3}; do
   echo "Discovery attempt $i"
-  curl http://localhost:8000/api/devices/discover
+  curl http://localhost:5272/api/devices/discover
   sleep 2
 done
 ```
@@ -197,6 +198,7 @@ arp -a | grep -i "kasa\|tp-link"
 **Problem:** Default bridge network prevents broadcast
 
 **Solution 1: Host Network**
+
 ```yaml
 # docker-compose.yml
 services:
@@ -205,6 +207,7 @@ services:
 ```
 
 **Solution 2: Macvlan Network**
+
 ```bash
 # Create macvlan network
 docker network create -d macvlan \
@@ -220,6 +223,7 @@ docker run --network kasa-macvlan \
 ```
 
 **Solution 3: Custom Bridge with Broadcast**
+
 ```yaml
 # docker-compose.yml
 services:
@@ -251,6 +255,7 @@ cap_add:
 **Problem:** Devices on different VLAN than monitor
 
 **Solution:**
+
 ```bash
 # Configure VLAN interface
 sudo ip link add link eth0 name eth0.10 type vlan id 10
@@ -403,7 +408,7 @@ REGIONAL_PORTS = {
 }
 
 # Try multiple ports
-for port in [9999, 9998, 8000]:
+for port in [9999, 9998, 5272]:
     try:
         discover(port=port)
     except:
@@ -445,7 +450,7 @@ sudo ufw status | grep 9999
 
 # Try discovery
 echo "Running discovery..."
-curl -s http://localhost:8000/api/devices/discover | jq .
+curl -s http://localhost:5272/api/devices/discover | jq .
 
 # Check logs
 echo "Recent discovery logs:"
@@ -454,23 +459,23 @@ docker logs kasa-monitor 2>&1 | grep -i "discover" | tail -10
 
 ## Prevention Tips
 
-1. **Use Host Network Mode** for Docker deployments
-2. **Document Network Configuration** including VLANs and subnets
-3. **Test Discovery After Updates** to catch breaking changes
-4. **Maintain Device Inventory** with manual entries as backup
-5. **Monitor Discovery Success Rate** with metrics
-6. **Keep Firmware Updated** on both monitor and devices
+1.  **Use Host Network Mode** for Docker deployments
+2.  **Document Network Configuration** including VLANs and subnets
+3.  **Test Discovery After Updates** to catch breaking changes
+4.  **Maintain Device Inventory** with manual entries as backup
+5.  **Monitor Discovery Success Rate** with metrics
+6.  **Keep Firmware Updated** on both monitor and devices
 
 ## Related Pages
 
-- [Network Configuration](Network-Configuration) - Network setup guide
-- [Docker Deployment](Docker-Deployment) - Container networking
-- [Common Issues](Common-Issues) - General troubleshooting
-- [API Documentation](API-Documentation) - Discovery API endpoints
+*   [Network Configuration](Network-Configuration) - Network setup guide
+*   [Docker Deployment](Docker-Deployment) - Container networking
+*   [Common Issues](Common-Issues) - General troubleshooting
+*   [API Documentation](API-Documentation) - Discovery API endpoints
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

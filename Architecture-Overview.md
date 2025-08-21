@@ -4,43 +4,41 @@ Comprehensive overview of Kasa Monitor's system architecture, design patterns, a
 
 ## System Architecture
 
-```
-┌────────────────────────────────────────────────────────────┐
-│                        Frontend (Next.js)                   │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐     │
-│  │   UI     │ │  State   │ │   API    │ │   Auth   │     │
-│  │Components│ │Management│ │  Client  │ │  Context │     │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘     │
-└────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-                     ┌──────────────┐
-                     │   WebSocket  │
-                     │   (Real-time)│
-                     └──────────────┘
-                              │
-                              ▼
-┌────────────────────────────────────────────────────────────┐
-│                      Backend (FastAPI)                      │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐     │
-│  │   API    │ │  Device  │ │   Auth   │ │Scheduling│     │
-│  │ Endpoints│ │ Manager  │ │  Manager │ │  Engine  │     │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘     │
-└────────────────────────────────────────────────────────────┘
-                              │
-                ┌─────────────┼─────────────┐
-                ▼             ▼             ▼
-        ┌──────────┐  ┌──────────┐  ┌──────────┐
-        │  SQLite  │  │InfluxDB  │  │  Redis   │
-        │(Metadata)│  │(Metrics) │  │ (Cache)  │
-        └──────────┘  └──────────┘  └──────────┘
-                              │
-                              ▼
-                    ┌──────────────────┐
-                    │   Kasa Devices   │
-                    │  (Smart Plugs)   │
-                    └──────────────────┘
-```
+    ┌────────────────────────────────────────────────────────────┐
+    │                        Frontend (Next.js)                   │
+    │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐     │
+    │  │   UI     │ │  State   │ │   API    │ │   Auth   │     │
+    │  │Components│ │Management│ │  Client  │ │  Context │     │
+    │  └──────────┘ └──────────┘ └──────────┘ └──────────┘     │
+    └────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+                         ┌──────────────┐
+                         │   WebSocket  │
+                         │   (Real-time)│
+                         └──────────────┘
+                                  │
+                                  ▼
+    ┌────────────────────────────────────────────────────────────┐
+    │                      Backend (FastAPI)                      │
+    │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐     │
+    │  │   API    │ │  Device  │ │   Auth   │ │Scheduling│     │
+    │  │ Endpoints│ │ Manager  │ │  Manager │ │  Engine  │     │
+    │  └──────────┘ └──────────┘ └──────────┘ └──────────┘     │
+    └────────────────────────────────────────────────────────────┘
+                                  │
+                    ┌─────────────┼─────────────┐
+                    ▼             ▼             ▼
+            ┌──────────┐  ┌──────────┐  ┌──────────┐
+            │  SQLite  │  │InfluxDB  │  │  Redis   │
+            │(Metadata)│  │(Metrics) │  │ (Cache)  │
+            └──────────┘  └──────────┘  └──────────┘
+                                  │
+                                  ▼
+                        ┌──────────────────┐
+                        │   Kasa Devices   │
+                        │  (Smart Plugs)   │
+                        └──────────────────┘
 
 ## Core Components
 
@@ -383,24 +381,22 @@ await event_bus.emit('device.connected', {'ip': '192.168.1.100'})
 
 ### Authentication Flow
 
-```
-┌──────┐     ┌──────────┐     ┌─────────┐     ┌──────────┐
-│Client│────▶│  Login   │────▶│Validate │────▶│  Issue   │
-└──────┘     │ Request  │     │Creds    │     │  Token   │
-             └──────────┘     └─────────┘     └──────────┘
-                                                     │
-                                                     ▼
-             ┌──────────┐     ┌─────────┐     ┌──────────┐
-             │  Store   │◀────│ Return  │◀────│  Sign    │
-             │  Token   │     │ Token   │     │  Token   │
-             └──────────┘     └─────────┘     └──────────┘
-                   │
-                   ▼
-             ┌──────────┐     ┌─────────┐     ┌──────────┐
-             │   API    │────▶│ Verify  │────▶│  Grant   │
-             │ Request  │     │ Token   │     │ Access   │
-             └──────────┘     └─────────┘     └──────────┘
-```
+    ┌──────┐     ┌──────────┐     ┌─────────┐     ┌──────────┐
+    │Client│────▶│  Login   │────▶│Validate │────▶│  Issue   │
+    └──────┘     │ Request  │     │Creds    │     │  Token   │
+                 └──────────┘     └─────────┘     └──────────┘
+                                                         │
+                                                         ▼
+                 ┌──────────┐     ┌─────────┐     ┌──────────┐
+                 │  Store   │◀────│ Return  │◀────│  Sign    │
+                 │  Token   │     │ Token   │     │  Token   │
+                 └──────────┘     └─────────┘     └──────────┘
+                       │
+                       ▼
+                 ┌──────────┐     ┌─────────┐     ┌──────────┐
+                 │   API    │────▶│ Verify  │────▶│  Grant   │
+                 │ Request  │     │ Token   │     │ Access   │
+                 └──────────┘     └─────────┘     └──────────┘
 
 ### JWT Implementation
 
@@ -450,7 +446,7 @@ WORKDIR /app
 COPY --from=backend-builder /usr/local/lib/python3.9 /usr/local/lib/python3.9
 COPY --from=frontend-builder /app/out /app/frontend/out
 COPY backend/ ./backend/
-EXPOSE 3000 8000
+EXPOSE 3000 5272
 CMD ["python", "-m", "backend.server"]
 ```
 
@@ -486,3 +482,4 @@ spec:
 **Last Updated:** 2025-08-20  
 **Review Status:** Current  
 **Change Summary:** Initial version tracking added
+```

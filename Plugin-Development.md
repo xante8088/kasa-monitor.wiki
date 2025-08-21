@@ -8,21 +8,19 @@ Guide for developing basic plugins for Kasa Monitor.
 
 Kasa Monitor supports a basic plugin system that allows extending functionality through custom Python modules. The current implementation provides:
 
-- Plugin discovery and loading
-- Basic lifecycle management (enable/disable)
-- Simple hook system for device events
-- Configuration management
+*   Plugin discovery and loading
+*   Basic lifecycle management (enable/disable)
+*   Simple hook system for device events
+*   Configuration management
 
 ## Getting Started
 
 ### Plugin Structure
 
-```
-my-plugin/
-├── manifest.json    # Plugin metadata (required)
-├── main.py         # Main plugin code (required)
-└── README.md       # Plugin documentation
-```
+    my-plugin/
+    ├── manifest.json    # Plugin metadata (required)
+    ├── main.py         # Main plugin code (required)
+    └── README.md       # Plugin documentation
 
 ### Manifest File
 
@@ -81,16 +79,17 @@ class MyPlugin(BasePlugin):
 
 The current implementation supports these plugin types:
 
-- **device** - Device-specific functionality
-- **integration** - Third-party service integration
-- **automation** - Automation rules
-- **utility** - General utilities
+*   **device** - Device-specific functionality
+*   **integration** - Third-party service integration
+*   **automation** - Automation rules
+*   **utility** - General utilities
 
 ## Example Plugins
 
 Several example plugins are provided in `/plugins/examples/`:
 
 ### Power Monitor Plugin
+
 Monitors power consumption and alerts on high usage:
 
 ```python
@@ -106,6 +105,7 @@ class PowerMonitorPlugin(BasePlugin):
 ```
 
 ### Slack Alerts Plugin
+
 Sends notifications to Slack (requires configuration):
 
 ```python
@@ -121,13 +121,13 @@ class SlackAlertsPlugin(BasePlugin):
 
 ## Plugin Installation
 
-1. **Manual Installation**:
-   - Place plugin folder in `/plugins/` directory
-   - Restart Kasa Monitor
+1.  **Manual Installation**:
+    *   Place plugin folder in `/plugins/` directory
+    *   Restart Kasa Monitor
 
-2. **Enable Plugin**:
-   - Plugins are auto-discovered on startup
-   - Use the admin interface to enable/disable plugins
+2.  **Enable Plugin**:
+    *   Plugins are auto-discovered on startup
+    *   Use the admin interface to enable/disable plugins
 
 ## Available Hooks
 
@@ -170,20 +170,20 @@ Configuration schema can be defined in manifest.json:
 
 The current plugin system has these limitations:
 
-- No UI component integration
-- No custom API endpoint registration
-- Limited hook system (basic events only)
-- No plugin marketplace or automatic updates
-- No sandboxing or security isolation
-- Python-only (no JavaScript/TypeScript support)
+*   No UI component integration
+*   No custom API endpoint registration
+*   Limited hook system (basic events only)
+*   No plugin marketplace or automatic updates
+*   No sandboxing or security isolation
+*   Python-only (no JavaScript/TypeScript support)
 
 ## Plugin Development Tips
 
-1. **Keep it Simple**: Start with basic functionality
-2. **Use Async**: All plugin methods should be async
-3. **Handle Errors**: Wrap operations in try/except blocks
-4. **Log Appropriately**: Use self.logger for debugging
-5. **Test Thoroughly**: Test with various device types
+1.  **Keep it Simple**: Start with basic functionality
+2.  **Use Async**: All plugin methods should be async
+3.  **Handle Errors**: Wrap operations in try/except blocks
+4.  **Log Appropriately**: Use self.logger for debugging
+5.  **Test Thoroughly**: Test with various device types
 
 ## Plugin Template
 
@@ -198,16 +198,16 @@ cp -r plugins/templates/basic-plugin-template plugins/my-new-plugin
 
 The following features are planned but **not yet implemented**:
 
-- **Advanced Hook System**: More granular event hooks
-- **UI Extensions**: Dashboard widgets and custom pages
-- **API Extensions**: Register custom API endpoints
-- **Plugin Marketplace**: Browse and install community plugins
-- **Dependency Management**: Automatic dependency installation
-- **Security Sandboxing**: Isolated plugin execution
-- **Plugin Packaging**: .kplugin package format
-- **Hot Reload**: Load/unload plugins without restart
-- **Cross-plugin Communication**: Plugin-to-plugin messaging
-- **Scheduled Tasks**: Cron-like task scheduling
+*   **Advanced Hook System**: More granular event hooks
+*   **UI Extensions**: Dashboard widgets and custom pages
+*   **API Extensions**: Register custom API endpoints
+*   **Plugin Marketplace**: Browse and install community plugins
+*   **Dependency Management**: Automatic dependency installation
+*   **Security Sandboxing**: Isolated plugin execution
+*   **Plugin Packaging**: .kplugin package format
+*   **Hot Reload**: Load/unload plugins without restart
+*   **Cross-plugin Communication**: Plugin-to-plugin messaging
+*   **Scheduled Tasks**: Cron-like task scheduling
 
 ## Debugging Plugins
 
@@ -219,19 +219,20 @@ logging.basicConfig(level=logging.DEBUG)
 ```
 
 Check plugin state in the database:
+
 ```sql
 SELECT * FROM plugins WHERE plugin_id = 'my-plugin';
 ```
 
 ## Support
 
-- Check example plugins in `/plugins/examples/`
-- Review the base plugin implementation in `backend/plugin_system.py`
-- For bugs or feature requests, open a GitHub issue
+*   Check example plugins in `/plugins/examples/`
+*   Review the base plugin implementation in `backend/plugin_system.py`
+*   For bugs or feature requests, open a GitHub issue
 
----
+***
 
-**Document Version:** 0.9.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 0.9.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

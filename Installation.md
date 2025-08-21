@@ -3,24 +3,27 @@
 This guide covers all installation methods for Kasa Monitor.
 
 ## Table of Contents
-- [Requirements](#requirements)
-- [Docker Installation](#docker-installation)
-- [Manual Installation](#manual-installation)
-- [Raspberry Pi Setup](#raspberry-pi-setup)
-- [Post-Installation](#post-installation)
+
+*   [Requirements](#requirements)
+*   [Docker Installation](#docker-installation)
+*   [Manual Installation](#manual-installation)
+*   [Raspberry Pi Setup](#raspberry-pi-setup)
+*   [Post-Installation](#post-installation)
 
 ## Requirements
 
 ### System Requirements
-- **OS**: Linux, macOS, Windows (via Docker)
-- **RAM**: Minimum 512MB, recommended 2GB
-- **Storage**: 500MB for application + space for data
-- **Network**: Same network as Kasa devices
+
+*   **OS**: Linux, macOS, Windows (via Docker)
+*   **RAM**: Minimum 512MB, recommended 2GB
+*   **Storage**: 500MB for application + space for data
+*   **Network**: Same network as Kasa devices
 
 ### Software Requirements
-- **Docker**: Version 20.10+ (for Docker installation)
-- **Node.js**: Version 18+ (for manual installation)
-- **Python**: Version 3.11+ (for manual installation)
+
+*   **Docker**: Version 20.10+ (for Docker installation)
+*   **Node.js**: Version 18+ (for manual installation)
+*   **Python**: Version 3.11+ (for manual installation)
 
 ## Docker Installation
 
@@ -31,7 +34,7 @@ This guide covers all installation methods for Kasa Monitor.
 docker run -d \
   --name kasa-monitor \
   -p 3000:3000 \
-  -p 8000:8000 \
+  -p 5272:5272 \
   -v kasa_data:/app/data \
   xante8088/kasa-monitor:latest
 ```
@@ -41,6 +44,7 @@ Access at: `http://localhost:3000`
 ### Docker Compose Options
 
 #### Option 1: Bridge Network (Most Secure)
+
 ```bash
 # Download compose file
 curl -O https://raw.githubusercontent.com/xante8088/kasa-monitor/main/docker-compose.yml
@@ -52,6 +56,7 @@ docker-compose up -d
 **Note**: Device discovery won't work. Use [manual device entry](Device-Management#manual-entry).
 
 #### Option 2: Host Network (Best Discovery)
+
 ```bash
 # Download host network compose
 curl -O https://raw.githubusercontent.com/xante8088/kasa-monitor/main/docker-compose.host.yml
@@ -63,6 +68,7 @@ docker-compose -f docker-compose.host.yml up -d
 **Note**: Linux only. Full device discovery enabled.
 
 #### Option 3: Macvlan Network (Advanced)
+
 ```bash
 # Download macvlan compose
 curl -O https://raw.githubusercontent.com/xante8088/kasa-monitor/main/docker-compose.macvlan.yml
@@ -123,7 +129,8 @@ environment:
 
 ### Prerequisites
 
-1. **Install Node.js 18+**
+1.  **Install Node.js 18+**
+
 ```bash
 # Ubuntu/Debian
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
@@ -136,7 +143,8 @@ brew install node
 node --version  # Should be 18.x or higher
 ```
 
-2. **Install Python 3.11+**
+2.  **Install Python 3.11+**
+
 ```bash
 # Ubuntu/Debian
 sudo apt update
@@ -151,35 +159,41 @@ python3 --version  # Should be 3.11.x or higher
 
 ### Installation Steps
 
-1. **Clone the repository**
+1.  **Clone the repository**
+
 ```bash
 git clone https://github.com/xante8088/kasa-monitor.git
 cd kasa-monitor
 ```
 
-2. **Install frontend dependencies**
+2.  **Install frontend dependencies**
+
 ```bash
 npm install
 ```
 
-3. **Set up Python virtual environment**
+3.  **Set up Python virtual environment**
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. **Build the frontend**
+4.  **Build the frontend**
+
 ```bash
 npm run build
 ```
 
-5. **Initialize the database**
+5.  **Initialize the database**
+
 ```bash
 python3 backend/server.py --init-db
 ```
 
-6. **Start the application**
+6.  **Start the application**
+
 ```bash
 # Terminal 1: Start backend
 source venv/bin/activate
@@ -215,6 +229,7 @@ WantedBy=multi-user.target
 ```
 
 Enable and start:
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable kasa-monitor
@@ -225,12 +240,14 @@ sudo systemctl start kasa-monitor
 
 ### Optimized for Raspberry Pi 5
 
-1. **Update system**
+1.  **Update system**
+
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-2. **Install Docker**
+2.  **Install Docker**
+
 ```bash
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
@@ -238,7 +255,8 @@ sudo usermod -aG docker $USER
 # Log out and back in
 ```
 
-3. **Deploy with host network**
+3.  **Deploy with host network**
+
 ```bash
 # Best for Pi - full discovery support
 docker run -d \
@@ -250,10 +268,11 @@ docker run -d \
   xante8088/kasa-monitor:latest
 ```
 
-4. **Access the application**
-```
-http://[raspberry-pi-ip]:3000
-```
+4.  **Access the application**
+
+<!---->
+
+    http://[raspberry-pi-ip]:3000
 
 ### Performance Optimization
 
@@ -280,17 +299,17 @@ services:
 
 ### 1. Initial Setup
 
-1. Navigate to `http://localhost:3000`
-2. Create admin account
-3. Configure electricity rates
-4. Add devices (discovery or manual)
+1.  Navigate to `http://localhost:3000`
+2.  Create admin account
+3.  Configure electricity rates
+4.  Add devices (discovery or manual)
 
 ### 2. Verify Installation
 
 ```bash
 # Check services are running
 docker ps  # For Docker
-curl http://localhost:8000/api/devices  # API check
+curl http://localhost:5272/api/devices  # API check
 ```
 
 ### 3. Configure Firewall
@@ -298,7 +317,7 @@ curl http://localhost:8000/api/devices  # API check
 ```bash
 # Allow required ports
 sudo ufw allow 3000/tcp  # Frontend
-sudo ufw allow 8000/tcp  # API
+sudo ufw allow 5272/tcp  # API
 sudo ufw allow 9999/udp  # Device discovery
 ```
 
@@ -317,6 +336,7 @@ docker run --rm \
 ### Docker Issues
 
 **Cannot connect to Docker daemon**
+
 ```bash
 sudo systemctl start docker
 sudo usermod -aG docker $USER
@@ -324,6 +344,7 @@ sudo usermod -aG docker $USER
 ```
 
 **Port already in use**
+
 ```bash
 # Find process using port
 sudo lsof -i :3000
@@ -333,6 +354,7 @@ sudo lsof -i :3000
 ### Manual Installation Issues
 
 **Node.js version too old**
+
 ```bash
 # Update Node.js
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
@@ -340,6 +362,7 @@ sudo apt-get install -y nodejs
 ```
 
 **Python module not found**
+
 ```bash
 # Ensure virtual environment is activated
 source venv/bin/activate
@@ -352,20 +375,20 @@ See [Network Configuration](Network-Configuration) for detailed troubleshooting.
 
 ## Next Steps
 
-- [First Time Setup](First-Time-Setup) - Configure your installation
-- [Device Management](Device-Management) - Add your devices
-- [Dashboard Overview](Dashboard-Overview) - Understanding the interface
-- [Security Guide](Security-Guide) - Secure your installation
+*   [First Time Setup](First-Time-Setup) - Configure your installation
+*   [Device Management](Device-Management) - Add your devices
+*   [Dashboard Overview](Dashboard-Overview) - Understanding the interface
+*   [Security Guide](Security-Guide) - Secure your installation
 
 ## Getting Help
 
-- Check [Common Issues](Common-Issues)
-- Browse [FAQ](FAQ)
-- Open an [issue](https://github.com/xante8088/kasa-monitor/issues)
+*   Check [Common Issues](Common-Issues)
+*   Browse [FAQ](FAQ)
+*   Open an [issue](https://github.com/xante8088/kasa-monitor/issues)
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Added security environment variables for JWT, CORS, file uploads, and InfluxDB credentials

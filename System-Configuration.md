@@ -4,17 +4,15 @@ Complete guide for configuring and customizing Kasa Monitor system settings.
 
 ## Configuration Overview
 
-```
-┌─────────────────────────────────────┐
-│     Configuration Hierarchy         │
-├─────────────────────────────────────┤
-│  1. Environment Variables           │
-│  2. Configuration Files             │
-│  3. Database Settings               │
-│  4. Runtime Configuration           │
-│  5. User Preferences                │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │     Configuration Hierarchy         │
+    ├─────────────────────────────────────┤
+    │  1. Environment Variables           │
+    │  2. Configuration Files             │
+    │  3. Database Settings               │
+    │  4. Runtime Configuration           │
+    │  5. User Preferences                │
+    └─────────────────────────────────────┘
 
 ## Quick Configuration
 
@@ -51,7 +49,7 @@ environment:
 | `TZ` | System timezone | UTC | Any valid timezone |
 | `LOG_LEVEL` | Logging verbosity | info | debug, info, warn, error |
 | `PORT` | Frontend port | 3000 | Any available port |
-| `API_PORT` | Backend API port | 8000 | Any available port |
+| `API_PORT` | Backend API port | 5272 | Any available port |
 
 ### Database Configuration
 
@@ -142,6 +140,7 @@ BLOCKED_IPS=
 ### Main Configuration
 
 **config/production.yml:**
+
 ```yaml
 app:
   name: Kasa Monitor
@@ -151,7 +150,7 @@ app:
 
 server:
   host: 0.0.0.0
-  port: 8000
+  port: 5272
   workers: 4
   timeout: 30
 
@@ -209,6 +208,7 @@ features:
 ### Device Configuration
 
 **config/devices.yml:**
+
 ```yaml
 defaults:
   polling_interval: 60
@@ -248,7 +248,8 @@ calibration:
 
 ### Rate Configuration
 
-**config/electricity_rates.yml:**
+**config/electricity\_rates.yml:**
+
 ```yaml
 default_rate:
   type: simple
@@ -636,6 +637,7 @@ security:
 ### Configuration Issues
 
 **Config not loading:**
+
 ```bash
 # Check file permissions
 ls -la /app/config/
@@ -648,6 +650,7 @@ docker exec kasa-monitor env | grep -E "NODE_ENV|TZ|LOG_LEVEL"
 ```
 
 **Settings not applying:**
+
 ```bash
 # Restart application
 docker-compose restart
@@ -662,25 +665,25 @@ docker exec kasa-monitor sqlite3 /app/data/kasa_monitor.db \
 
 ## Best Practices
 
-1. **Use Environment Variables** for sensitive data
-2. **Version Control** configuration files
-3. **Validate** configurations before applying
-4. **Document** custom settings
-5. **Test** configuration changes in staging
-6. **Backup** before major changes
-7. **Monitor** after configuration updates
+1.  **Use Environment Variables** for sensitive data
+2.  **Version Control** configuration files
+3.  **Validate** configurations before applying
+4.  **Document** custom settings
+5.  **Test** configuration changes in staging
+6.  **Backup** before major changes
+7.  **Monitor** after configuration updates
 
 ## Related Pages
 
-- [Installation](Installation) - Initial configuration
-- [Docker Deployment](Docker-Deployment) - Container configuration
-- [Security Guide](Security-Guide) - Security settings
-- [Performance Tuning](Performance-Tuning) - Performance configuration
-- [Backup & Recovery](Backup-Recovery) - Configuration backup
+*   [Installation](Installation) - Initial configuration
+*   [Docker Deployment](Docker-Deployment) - Container configuration
+*   [Security Guide](Security-Guide) - Security settings
+*   [Performance Tuning](Performance-Tuning) - Performance configuration
+*   [Backup & Recovery](Backup-Recovery) - Configuration backup
 
----
+***
 
-**Document Version:** 1.1.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.1.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Updated security settings with JWT secret management, CORS configuration, file upload security, and InfluxDB credential security

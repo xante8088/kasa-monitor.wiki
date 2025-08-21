@@ -4,33 +4,31 @@ Complete guide for setting up a Kasa Monitor development environment.
 
 ## Development Overview
 
-```
-┌─────────────────────────────────────┐
-│     Development Stack               │
-├─────────────────────────────────────┤
-│  Frontend: Next.js + TypeScript     │
-│  Backend: FastAPI + Python          │
-│  Database: SQLite + InfluxDB        │
-│  Container: Docker                  │
-│  Testing: Jest + Pytest             │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │     Development Stack               │
+    ├─────────────────────────────────────┤
+    │  Frontend: Next.js + TypeScript     │
+    │  Backend: FastAPI + Python          │
+    │  Database: SQLite + InfluxDB        │
+    │  Container: Docker                  │
+    │  Testing: Jest + Pytest             │
+    └─────────────────────────────────────┘
 
 ## Prerequisites
 
 ### Required Software
 
-- **Python** 3.8+ 
-- **Node.js** 16+ and npm 7+
-- **Docker** 20+ and Docker Compose
-- **Git** 2.25+
+*   **Python** 3.8+
+*   **Node.js** 16+ and npm 7+
+*   **Docker** 20+ and Docker Compose
+*   **Git** 2.25+
 
 ### Optional Tools
 
-- **VS Code** or preferred IDE
-- **Postman** or similar for API testing
-- **SQLite Browser** for database inspection
-- **Python virtual environment** tool (venv, conda, pyenv)
+*   **VS Code** or preferred IDE
+*   **Postman** or similar for API testing
+*   **SQLite Browser** for database inspection
+*   **Python virtual environment** tool (venv, conda, pyenv)
 
 ## Initial Setup
 
@@ -96,6 +94,7 @@ nano .env.development
 ```
 
 **.env.development example:**
+
 ```bash
 # Application
 NODE_ENV=development
@@ -108,7 +107,7 @@ TEST_DATABASE_URL=sqlite:///./data/test.db
 
 # API
 API_HOST=0.0.0.0
-API_PORT=8000
+API_PORT=5272
 FRONTEND_URL=http://localhost:3000
 
 # Security (generate your own keys!)
@@ -157,8 +156,8 @@ npm run dev
 
 # Access at:
 # Frontend: http://localhost:3000
-# Backend API: http://localhost:8000
-# API Docs: http://localhost:8000/docs
+# Backend API: http://localhost:5272
+# API Docs: http://localhost:5272/docs
 ```
 
 #### Method 2: Docker Compose
@@ -178,6 +177,7 @@ docker-compose -f docker-compose.dev.yml down
 ```
 
 **docker-compose.dev.yml:**
+
 ```yaml
 version: '3.8'
 
@@ -190,11 +190,11 @@ services:
       - ./backend:/app/backend
       - ./data:/app/data
     ports:
-      - "8000:8000"
+      - "5272:5272"
     environment:
       - NODE_ENV=development
       - RELOAD=true
-    command: uvicorn backend.server:app --reload --host 0.0.0.0 --port 8000
+    command: uvicorn backend.server:app --reload --host 0.0.0.0 --port 5272
 
   frontend:
     build:
@@ -231,6 +231,7 @@ services:
 Both frontend and backend support hot reloading in development:
 
 **Backend (FastAPI):**
+
 ```python
 # Automatic with --reload flag
 uvicorn backend.server:app --reload
@@ -240,12 +241,13 @@ if __name__ == "__main__":
     uvicorn.run(
         "backend.server:app",
         host="0.0.0.0",
-        port=8000,
+        port=5272,
         reload=True  # Enable hot reload
     )
 ```
 
 **Frontend (Next.js):**
+
 ```json
 // package.json
 {
@@ -261,6 +263,7 @@ if __name__ == "__main__":
 ### VS Code
 
 **.vscode/settings.json:**
+
 ```json
 {
   "python.linting.enabled": true,
@@ -286,6 +289,7 @@ if __name__ == "__main__":
 ```
 
 **.vscode/launch.json:**
+
 ```json
 {
   "version": "0.2.0",
@@ -299,7 +303,7 @@ if __name__ == "__main__":
         "backend.server:app",
         "--reload",
         "--port",
-        "8000"
+        "5272"
       ],
       "jinja": true,
       "justMyCode": true
@@ -319,16 +323,16 @@ if __name__ == "__main__":
 
 ### PyCharm
 
-1. **Create Python Interpreter:**
-   - File → Settings → Project → Python Interpreter
-   - Add interpreter → Virtualenv Environment
-   - Select existing environment: `./venv`
+1.  **Create Python Interpreter:**
+    *   File → Settings → Project → Python Interpreter
+    *   Add interpreter → Virtualenv Environment
+    *   Select existing environment: `./venv`
 
-2. **Configure Run Configuration:**
-   - Run → Edit Configurations
-   - Add new → Python
-   - Script path: `backend/server.py`
-   - Environment variables: Load from `.env.development`
+2.  **Configure Run Configuration:**
+    *   Run → Edit Configurations
+    *   Add new → Python
+    *   Script path: `backend/server.py`
+    *   Environment variables: Load from `.env.development`
 
 ## Testing
 
@@ -355,6 +359,7 @@ ptw
 ```
 
 **Writing Backend Tests:**
+
 ```python
 # tests/test_api.py
 import pytest
@@ -392,6 +397,7 @@ npm run test:e2e
 ```
 
 **Writing Frontend Tests:**
+
 ```tsx
 // tests/components/DeviceList.test.tsx
 import { render, screen, waitFor } from '@testing-library/react';
@@ -498,10 +504,10 @@ debugger; // Breakpoint
 
 ```bash
 # Test endpoints with curl
-curl http://localhost:8000/api/devices
+curl http://localhost:5272/api/devices
 
 # Or with httpie
-http GET localhost:8000/api/devices
+http GET localhost:5272/api/devices
 
 # Use Postman or Insomnia for complex requests
 ```
@@ -527,6 +533,7 @@ pre-commit run --all-files
 ```
 
 **.pre-commit-config.yaml:**
+
 ```yaml
 repos:
   - repo: https://github.com/psf/black
@@ -620,20 +627,22 @@ console.timeEnd('ComponentRender');
 ### Common Issues
 
 **Port already in use:**
+
 ```bash
 # Find process using port
-lsof -i :8000
+lsof -i :5272
 lsof -i :3000
 
 # Kill process
 kill -9 <PID>
 
 # Or change ports in .env
-API_PORT=8001
+API_PORT=5273
 FRONTEND_PORT=3001
 ```
 
 **Module not found:**
+
 ```bash
 # Reinstall dependencies
 pip install -r requirements.txt
@@ -645,6 +654,7 @@ npm cache clean --force
 ```
 
 **Database locked:**
+
 ```bash
 # Close all connections
 # Restart backend
@@ -658,42 +668,43 @@ rm data/*.db-shm
 ### API Documentation
 
 Access interactive API docs:
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+
+*   Swagger UI: http://localhost:5272/docs
+*   ReDoc: http://localhost:5272/redoc
 
 ### Database GUI
 
-- **SQLite Browser**: https://sqlitebrowser.org/
-- **DBeaver**: https://dbeaver.io/
-- **TablePlus**: https://tableplus.com/
+*   **SQLite Browser**: https://sqlitebrowser.org/
+*   **DBeaver**: https://dbeaver.io/
+*   **TablePlus**: https://tableplus.com/
 
 ### API Testing
 
-- **Postman**: https://www.postman.com/
-- **Insomnia**: https://insomnia.rest/
-- **Thunder Client** (VS Code extension)
+*   **Postman**: https://www.postman.com/
+*   **Insomnia**: https://insomnia.rest/
+*   **Thunder Client** (VS Code extension)
 
 ## Best Practices
 
-1. **Use virtual environments** for Python dependencies
-2. **Keep dependencies updated** but test before updating
-3. **Write tests** for new features
-4. **Use type hints** in Python and TypeScript
-5. **Follow code style** guidelines
-6. **Document your code** with clear comments
-7. **Use meaningful** commit messages
-8. **Test locally** before pushing
+1.  **Use virtual environments** for Python dependencies
+2.  **Keep dependencies updated** but test before updating
+3.  **Write tests** for new features
+4.  **Use type hints** in Python and TypeScript
+5.  **Follow code style** guidelines
+6.  **Document your code** with clear comments
+7.  **Use meaningful** commit messages
+8.  **Test locally** before pushing
 
 ## Related Pages
 
-- [Contributing Guide](Contributing-Guide) - Contribution guidelines
-- [Architecture Overview](Architecture-Overview) - System design
-- [API Documentation](API-Documentation) - API reference
-- [Plugin Development](Plugin-Development) - Creating plugins
+*   [Contributing Guide](Contributing-Guide) - Contribution guidelines
+*   [Architecture Overview](Architecture-Overview) - System design
+*   [API Documentation](API-Documentation) - API reference
+*   [Plugin Development](Plugin-Development) - Creating plugins
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

@@ -4,84 +4,90 @@ Complete guide for managing users, roles, and permissions in Kasa Monitor.
 
 ## User System Overview
 
-```
-┌─────────────────────────────────────┐
-│         User Hierarchy              │
-├─────────────────────────────────────┤
-│  Admin (Full Access)                │
-│    ↓                                │
-│  Operator (Device Control)          │
-│    ↓                                │
-│  Viewer (Read Only)                 │
-│    ↓                                │
-│  Guest (Limited Access)             │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │         User Hierarchy              │
+    ├─────────────────────────────────────┤
+    │  Admin (Full Access)                │
+    │    ↓                                │
+    │  Operator (Device Control)          │
+    │    ↓                                │
+    │  Viewer (Read Only)                 │
+    │    ↓                                │
+    │  Guest (Limited Access)             │
+    └─────────────────────────────────────┘
 
 ## Role Definitions
 
 ### Admin Role
 
 **Capabilities:**
-- ✅ All permissions
-- ✅ User management
-- ✅ System configuration
-- ✅ Rate configuration
-- ✅ Full device control
-- ✅ Database management
-- ✅ Security settings
+
+*   ✅ All permissions
+*   ✅ User management
+*   ✅ System configuration
+*   ✅ Rate configuration
+*   ✅ Full device control
+*   ✅ Database management
+*   ✅ Security settings
 
 **Typical Users:**
-- System administrators
-- Homeowners
-- IT staff
+
+*   System administrators
+*   Homeowners
+*   IT staff
 
 ### Operator Role
 
 **Capabilities:**
-- ✅ View all devices
-- ✅ Control devices (on/off)
-- ✅ Edit device settings
-- ✅ View/export data
-- ✅ Configure schedules
-- ❌ User management
-- ❌ System settings
+
+*   ✅ View all devices
+*   ✅ Control devices (on/off)
+*   ✅ Edit device settings
+*   ✅ View/export data
+*   ✅ Configure schedules
+*   ❌ User management
+*   ❌ System settings
 
 **Typical Users:**
-- Family members
-- Facility managers
-- Trusted users
+
+*   Family members
+*   Facility managers
+*   Trusted users
 
 ### Viewer Role
 
 **Capabilities:**
-- ✅ View device status
-- ✅ View energy data
-- ✅ View costs
-- ✅ Export reports
-- ❌ Control devices
-- ❌ Change settings
-- ❌ User management
+
+*   ✅ View device status
+*   ✅ View energy data
+*   ✅ View costs
+*   ✅ Export reports
+*   ❌ Control devices
+*   ❌ Change settings
+*   ❌ User management
 
 **Typical Users:**
-- Accountants
-- Energy auditors
-- Report viewers
+
+*   Accountants
+*   Energy auditors
+*   Report viewers
 
 ### Guest Role
 
 **Capabilities:**
-- ✅ View dashboard
-- ✅ Basic device info
-- ❌ Detailed data
-- ❌ Cost information
-- ❌ Device control
-- ❌ Settings access
+
+*   ✅ View dashboard
+*   ✅ Basic device info
+*   ❌ Detailed data
+*   ❌ Cost information
+*   ❌ Device control
+*   ❌ Settings access
 
 **Typical Users:**
-- Temporary visitors
-- Demo accounts
-- Public displays
+
+*   Temporary visitors
+*   Demo accounts
+*   Public displays
 
 ## Managing Users
 
@@ -89,31 +95,29 @@ Complete guide for managing users, roles, and permissions in Kasa Monitor.
 
 #### Via Web Interface
 
-1. **Navigate to User Management**
-   ```
-   Settings → Users → Add User
-   ```
+1.  **Navigate to User Management**
+        Settings → Users → Add User
 
-2. **Fill User Details**
-   ```yaml
-   Username: john.doe
-   Email: john@example.com
-   Full Name: John Doe
-   Password: ********
-   Confirm: ********
-   Role: Operator
-   ```
+2.  **Fill User Details**
+    ```yaml
+    Username: john.doe
+    Email: john@example.com
+    Full Name: John Doe
+    Password: ********
+    Confirm: ********
+    Role: Operator
+    ```
 
-3. **Set Permissions**
-   - Check additional permissions
-   - Set access restrictions
-   - Configure notifications
+3.  **Set Permissions**
+    *   Check additional permissions
+    *   Set access restrictions
+    *   Configure notifications
 
 #### Via API
 
 ```bash
 # Create user via API
-curl -X POST http://localhost:8000/api/users \
+curl -X POST http://localhost:5272/api/users \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -146,7 +150,7 @@ create_user(
 
 ```bash
 # Promote to admin
-curl -X PATCH http://localhost:8000/api/users/2 \
+curl -X PATCH http://localhost:5272/api/users/2 \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"role": "admin"}'
@@ -156,7 +160,7 @@ curl -X PATCH http://localhost:8000/api/users/2 \
 
 ```bash
 # Update user details
-curl -X PATCH http://localhost:8000/api/users/2 \
+curl -X PATCH http://localhost:5272/api/users/2 \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -169,7 +173,7 @@ curl -X PATCH http://localhost:8000/api/users/2 \
 
 ```bash
 # Admin resets user password
-curl -X POST http://localhost:8000/api/users/2/reset-password \
+curl -X POST http://localhost:5272/api/users/2/reset-password \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"new_password": "NewSecurePass456!"}'
@@ -181,7 +185,7 @@ curl -X POST http://localhost:8000/api/users/2/reset-password \
 
 ```bash
 # Deactivate user
-curl -X PATCH http://localhost:8000/api/users/2 \
+curl -X PATCH http://localhost:5272/api/users/2 \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"is_active": false}'
@@ -191,7 +195,7 @@ curl -X PATCH http://localhost:8000/api/users/2 \
 
 ```bash
 # Permanently delete user
-curl -X DELETE http://localhost:8000/api/users/2 \
+curl -X DELETE http://localhost:5272/api/users/2 \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 ```
 
@@ -422,6 +426,7 @@ def import_users(csv_file):
 ```
 
 **CSV Format:**
+
 ```csv
 username,email,password,role
 john.doe,john@example.com,TempPass123!,operator
@@ -492,21 +497,21 @@ async def create_notification(
 
 ### Account Security
 
-1. **Strong Passwords**
-   - Minimum 12 characters
-   - Mix of characters
-   - Regular rotation
+1.  **Strong Passwords**
+    *   Minimum 12 characters
+    *   Mix of characters
+    *   Regular rotation
 
-2. **Account Lockout**
-   ```python
-   if failed_attempts >= 5:
-       lock_account(user_id, duration=30)  # 30 minutes
-   ```
+2.  **Account Lockout**
+    ```python
+    if failed_attempts >= 5:
+        lock_account(user_id, duration=30)  # 30 minutes
+    ```
 
-3. **Session Security**
-   - HTTPOnly cookies
-   - Secure flag
-   - CSRF protection
+3.  **Session Security**
+    *   HTTPOnly cookies
+    *   Secure flag
+    *   CSRF protection
 
 ### Audit Trail
 
@@ -547,6 +552,7 @@ sqlite3 /app/data/kasa_monitor.db "
 ### Common Issues
 
 **User can't log in**
+
 ```bash
 # Check account status
 docker exec kasa-monitor sqlite3 /app/data/kasa_monitor.db \
@@ -558,13 +564,15 @@ docker exec kasa-monitor sqlite3 /app/data/kasa_monitor.db \
 ```
 
 **Permission denied**
+
 ```bash
 # Check user permissions
-curl http://localhost:8000/api/users/me/permissions \
+curl http://localhost:5272/api/users/me/permissions \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 **Forgot admin password**
+
 ```bash
 # Reset admin password via Docker
 docker exec -it kasa-monitor python3 -c "
@@ -592,14 +600,14 @@ DELETE /api/users/{id}/permissions/{permission}
 
 ## Related Pages
 
-- [Security Guide](Security-Guide) - Security best practices
-- [First Time Setup](First-Time-Setup) - Initial admin creation
-- [API Documentation](API-Documentation) - User API endpoints
-- [Database Schema](Database-Schema) - User tables structure
+*   [Security Guide](Security-Guide) - Security best practices
+*   [First Time Setup](First-Time-Setup) - Initial admin creation
+*   [API Documentation](API-Documentation) - User API endpoints
+*   [Database Schema](Database-Schema) - User tables structure
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

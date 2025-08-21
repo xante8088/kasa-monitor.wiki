@@ -7,11 +7,11 @@ Quick solutions to frequently encountered problems with Kasa Monitor.
 ### Docker: Cannot connect to Docker daemon
 
 **Error:**
-```
-Cannot connect to the Docker daemon at unix:///var/run/docker.sock
-```
+
+    Cannot connect to the Docker daemon at unix:///var/run/docker.sock
 
 **Solution:**
+
 ```bash
 # Start Docker service
 sudo systemctl start docker
@@ -26,11 +26,11 @@ exit
 ### Port already in use
 
 **Error:**
-```
-Error: bind: address already in use :3000
-```
+
+    Error: bind: address already in use :3000
 
 **Solution:**
+
 ```bash
 # Find process using port
 sudo lsof -i :3000
@@ -48,11 +48,11 @@ ports:
 ### Permission denied
 
 **Error:**
-```
-Permission denied: '/app/data/kasa_monitor.db'
-```
+
+    Permission denied: '/app/data/kasa_monitor.db'
 
 **Solution:**
+
 ```bash
 # Fix volume permissions
 docker exec kasa-monitor chown -R appuser:appuser /app/data
@@ -70,28 +70,32 @@ docker-compose up -d
 
 **Solutions:**
 
-1. **Check network mode:**
+1.  **Check network mode:**
+
 ```bash
 # Verify using host or macvlan
 docker inspect kasa-monitor | grep NetworkMode
 ```
 
-2. **Allow UDP broadcasts:**
+2.  **Allow UDP broadcasts:**
+
 ```bash
 sudo ufw allow 9999/udp
 ```
 
-3. **Verify same network:**
+3.  **Verify same network:**
+
 ```bash
 # In container
 docker exec kasa-monitor ip addr
 # Should be same subnet as devices
 ```
 
-4. **Use manual entry:**
-- Settings → Device Management
-- Add Device Manually
-- Enter IP address
+4.  **Use manual entry:**
+
+*   Settings → Device Management
+*   Add Device Manually
+*   Enter IP address
 
 ### Devices show offline
 
@@ -99,21 +103,25 @@ docker exec kasa-monitor ip addr
 
 **Solutions:**
 
-1. **Check device power:**
-- Ensure device is plugged in
-- Verify device LED is on
+1.  **Check device power:**
 
-2. **Test connectivity:**
+*   Ensure device is plugged in
+*   Verify device LED is on
+
+2.  **Test connectivity:**
+
 ```bash
 docker exec kasa-monitor ping <device-ip>
 ```
 
-3. **Reset device:**
-- Hold reset button 10 seconds
-- Re-configure via Kasa app
-- Re-add to Kasa Monitor
+3.  **Reset device:**
 
-4. **Check firewall:**
+*   Hold reset button 10 seconds
+*   Re-configure via Kasa app
+*   Re-add to Kasa Monitor
+
+4.  **Check firewall:**
+
 ```bash
 sudo iptables -L | grep DROP
 ```
@@ -123,6 +131,7 @@ sudo iptables -L | grep DROP
 **Problem:** Devices discovered initially but stop responding
 
 **Solution:**
+
 ```bash
 # Restart discovery service
 docker restart kasa-monitor
@@ -143,18 +152,21 @@ environment:
 
 **Solutions:**
 
-1. **Clear database:**
+1.  **Clear database:**
+
 ```bash
 docker exec kasa-monitor rm /app/data/kasa_monitor.db
 docker restart kasa-monitor
 ```
 
-2. **Check API connectivity:**
+2.  **Check API connectivity:**
+
 ```bash
-curl http://localhost:8000/api/auth/setup-required
+curl http://localhost:5272/api/auth/setup-required
 ```
 
-3. **View logs:**
+3.  **View logs:**
+
 ```bash
 docker logs kasa-monitor --tail 50
 ```
@@ -165,21 +177,24 @@ docker logs kasa-monitor --tail 50
 
 **Solutions:**
 
-1. **Clear browser data:**
-- Clear cookies for localhost
-- Clear localStorage
-- Try incognito mode
+1.  **Clear browser data:**
 
-2. **Check token storage:**
+*   Clear cookies for localhost
+*   Clear localStorage
+*   Try incognito mode
+
+2.  **Check token storage:**
+
 ```javascript
 // In browser console
 localStorage.getItem('token')
 ```
 
-3. **Verify API response:**
+3.  **Verify API response:**
+
 ```bash
 # Test login endpoint
-curl -X POST http://localhost:8000/api/auth/login \
+curl -X POST http://localhost:5272/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"password"}'
 ```
@@ -189,6 +204,7 @@ curl -X POST http://localhost:8000/api/auth/login \
 **Problem:** Cannot log in as admin
 
 **Solution:**
+
 ```bash
 # Stop container
 docker stop kasa-monitor
@@ -210,17 +226,20 @@ docker start kasa-monitor
 
 **Solutions:**
 
-1. **Reduce polling frequency:**
+1.  **Reduce polling frequency:**
+
 ```yaml
 environment:
   - POLLING_INTERVAL=120  # 2 minutes instead of 1
 ```
 
-2. **Limit device count:**
-- Remove unused devices
-- Disable monitoring for idle devices
+2.  **Limit device count:**
 
-3. **Set resource limits:**
+*   Remove unused devices
+*   Disable monitoring for idle devices
+
+3.  **Set resource limits:**
+
 ```yaml
 deploy:
   resources:
@@ -235,22 +254,25 @@ deploy:
 
 **Solutions:**
 
-1. **For Node.js:**
+1.  **For Node.js:**
+
 ```yaml
 environment:
   - NODE_OPTIONS=--max-old-space-size=512
 ```
 
-2. **Reduce data retention:**
+2.  **Reduce data retention:**
+
 ```yaml
 environment:
   - DATA_RETENTION_DAYS=30  # Instead of 365
 ```
 
-3. **Use InfluxDB for storage:**
-- Offload time-series data
-- Better compression
-- Automatic downsampling
+3.  **Use InfluxDB for storage:**
+
+*   Offload time-series data
+*   Better compression
+*   Automatic downsampling
 
 ### Slow web interface
 
@@ -258,16 +280,19 @@ environment:
 
 **Solutions:**
 
-1. **Clear browser cache:**
-- Ctrl+Shift+R (hard refresh)
-- Clear site data
+1.  **Clear browser cache:**
 
-2. **Reduce dashboard devices:**
-- Filter to show only active
-- Group by rooms
-- Paginate results
+*   Ctrl+Shift+R (hard refresh)
+*   Clear site data
 
-3. **Check network latency:**
+2.  **Reduce dashboard devices:**
+
+*   Filter to show only active
+*   Group by rooms
+*   Paginate results
+
+3.  **Check network latency:**
+
 ```bash
 # From browser machine
 ping <docker-host-ip>
@@ -281,7 +306,8 @@ ping <docker-host-ip>
 
 **Solutions:**
 
-1. **Calibrate device:**
+1.  **Calibrate device:**
+
 ```python
 # If device supports calibration
 device.set_calibration_values(
@@ -291,14 +317,16 @@ device.set_calibration_values(
 )
 ```
 
-2. **Update firmware:**
-- Use Kasa mobile app
-- Check for updates
-- Install and restart
+2.  **Update firmware:**
 
-3. **Verify with kill-a-watt:**
-- Compare readings
-- Adjust calibration factor
+*   Use Kasa mobile app
+*   Check for updates
+*   Install and restart
+
+3.  **Verify with kill-a-watt:**
+
+*   Compare readings
+*   Adjust calibration factor
 
 ### Missing historical data
 
@@ -306,18 +334,21 @@ device.set_calibration_values(
 
 **Solutions:**
 
-1. **Check polling status:**
+1.  **Check polling status:**
+
 ```bash
 docker logs kasa-monitor | grep "Polling"
 ```
 
-2. **Verify database writes:**
+2.  **Verify database writes:**
+
 ```bash
 docker exec kasa-monitor sqlite3 /app/data/kasa_monitor.db \
   "SELECT COUNT(*) FROM readings WHERE date > datetime('now', '-1 day');"
 ```
 
-3. **Check disk space:**
+3.  **Check disk space:**
+
 ```bash
 docker exec kasa-monitor df -h /app/data
 ```
@@ -328,20 +359,23 @@ docker exec kasa-monitor df -h /app/data
 
 **Solutions:**
 
-1. **Verify rate configuration:**
-- Settings → Electricity Rates
-- Compare with utility bill
-- Include all fees/taxes
+1.  **Verify rate configuration:**
 
-2. **Check time zone:**
+*   Settings → Electricity Rates
+*   Compare with utility bill
+*   Include all fees/taxes
+
+2.  **Check time zone:**
+
 ```bash
 docker exec kasa-monitor date
 # Should match local time
 ```
 
-3. **Align billing period:**
-- Set correct billing cycle start
-- Account for partial months
+3.  **Align billing period:**
+
+*   Set correct billing cycle start
+*   Account for partial months
 
 ## Docker Issues
 
@@ -351,17 +385,20 @@ docker exec kasa-monitor date
 
 **Solutions:**
 
-1. **Check logs:**
+1.  **Check logs:**
+
 ```bash
 docker logs kasa-monitor --tail 100
 ```
 
-2. **Verify image:**
+2.  **Verify image:**
+
 ```bash
 docker pull xante8088/kasa-monitor:latest
 ```
 
-3. **Check disk space:**
+3.  **Check disk space:**
+
 ```bash
 df -h
 docker system prune
@@ -373,24 +410,28 @@ docker system prune
 
 **Solutions:**
 
-1. **Check container status:**
+1.  **Check container status:**
+
 ```bash
 docker ps
 # Should show kasa-monitor running
 ```
 
-2. **Verify port mapping:**
+2.  **Verify port mapping:**
+
 ```bash
 docker port kasa-monitor
 # Should show 3000/tcp -> 0.0.0.0:3000
 ```
 
-3. **Test from container:**
+3.  **Test from container:**
+
 ```bash
 docker exec kasa-monitor curl http://localhost:3000
 ```
 
-4. **Check firewall:**
+4.  **Check firewall:**
+
 ```bash
 sudo ufw status | grep 3000
 ```
@@ -400,6 +441,7 @@ sudo ufw status | grep 3000
 **Problem:** Cannot write to volumes
 
 **Solution:**
+
 ```bash
 # Fix ownership
 docker exec -u root kasa-monitor chown -R appuser:appuser /app/data
@@ -418,12 +460,14 @@ docker-compose up -d
 
 **Solutions:**
 
-1. **Check DNS:**
+1.  **Check DNS:**
+
 ```bash
 docker exec kasa-monitor nslookup google.com
 ```
 
-2. **Set custom DNS:**
+2.  **Set custom DNS:**
+
 ```yaml
 services:
   kasa-monitor:
@@ -432,7 +476,8 @@ services:
       - 8.8.4.4
 ```
 
-3. **Check proxy settings:**
+3.  **Check proxy settings:**
+
 ```bash
 docker exec kasa-monitor env | grep -i proxy
 ```
@@ -443,18 +488,21 @@ docker exec kasa-monitor env | grep -i proxy
 
 **Solutions:**
 
-1. **Bridge mode - use host gateway:**
+1.  **Bridge mode - use host gateway:**
+
 ```yaml
 extra_hosts:
   - "host.docker.internal:host-gateway"
 ```
 
-2. **Check routing:**
+2.  **Check routing:**
+
 ```bash
 docker exec kasa-monitor ip route
 ```
 
-3. **Try host network mode:**
+3.  **Try host network mode:**
+
 ```yaml
 network_mode: host
 ```
@@ -464,11 +512,11 @@ network_mode: host
 ### Database locked
 
 **Error:**
-```
-sqlite3.OperationalError: database is locked
-```
+
+    sqlite3.OperationalError: database is locked
 
 **Solution:**
+
 ```bash
 # Restart container
 docker restart kasa-monitor
@@ -480,11 +528,11 @@ docker exec kasa-monitor fuser /app/data/kasa_monitor.db
 ### Database corruption
 
 **Error:**
-```
-sqlite3.DatabaseError: database disk image is malformed
-```
+
+    sqlite3.DatabaseError: database disk image is malformed
 
 **Solution:**
+
 ```bash
 # Backup corrupted database
 docker exec kasa-monitor cp /app/data/kasa_monitor.db /app/data/backup.db
@@ -531,33 +579,37 @@ environment:
 
 If these solutions don't work:
 
-1. **Check logs thoroughly:**
+1.  **Check logs thoroughly:**
+
 ```bash
 docker logs kasa-monitor --tail 200 > debug.log
 ```
 
-2. **Search existing issues:**
-- [GitHub Issues](https://github.com/xante8088/kasa-monitor/issues)
+2.  **Search existing issues:**
 
-3. **Create detailed bug report:**
-- Describe problem
-- Include error messages
-- List steps to reproduce
-- Attach debug.log
+*   [GitHub Issues](https://github.com/xante8088/kasa-monitor/issues)
 
-4. **Ask community:**
-- [GitHub Discussions](https://github.com/xante8088/kasa-monitor/discussions)
+3.  **Create detailed bug report:**
+
+*   Describe problem
+*   Include error messages
+*   List steps to reproduce
+*   Attach debug.log
+
+4.  **Ask community:**
+
+*   [GitHub Discussions](https://github.com/xante8088/kasa-monitor/discussions)
 
 ## Related Pages
 
-- [FAQ](FAQ) - Frequently asked questions
-- [Installation](Installation) - Setup guide
-- [Network Configuration](Network-Configuration) - Network setup
-- [Docker Issues](Docker-Issues) - Docker-specific problems
+*   [FAQ](FAQ) - Frequently asked questions
+*   [Installation](Installation) - Setup guide
+*   [Network Configuration](Network-Configuration) - Network setup
+*   [Docker Issues](Docker-Issues) - Docker-specific problems
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

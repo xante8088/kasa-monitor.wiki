@@ -6,27 +6,25 @@ Complete documentation of the Kasa Monitor database structure for both SQLite an
 
 Kasa Monitor uses a dual-database approach:
 
-- **SQLite**: Configuration, users, device metadata
-- **InfluxDB** (Optional): Time-series energy data
+*   **SQLite**: Configuration, users, device metadata
+*   **InfluxDB** (Optional): Time-series energy data
 
-```
-┌─────────────┐       ┌──────────────┐
-│   SQLite    │       │   InfluxDB   │
-├─────────────┤       ├──────────────┤
-│ • Users     │       │ • Power data │
-│ • Devices   │       │ • Energy     │
-│ • Rates     │       │ • Costs      │
-│ • Settings  │       │ • Metrics    │
-└─────────────┘       └──────────────┘
-```
+<!---->
+
+    ┌─────────────┐       ┌──────────────┐
+    │   SQLite    │       │   InfluxDB   │
+    ├─────────────┤       ├──────────────┤
+    │ • Users     │       │ • Power data │
+    │ • Devices   │       │ • Energy     │
+    │ • Rates     │       │ • Costs      │
+    │ • Settings  │       │ • Metrics    │
+    └─────────────┘       └──────────────┘
 
 ## SQLite Schema
 
 ### Database Location
 
-```
-/app/data/kasa_monitor.db
-```
+    /app/data/kasa_monitor.db
 
 ### Table: users
 
@@ -53,6 +51,7 @@ CREATE INDEX idx_users_email ON users(email);
 ```
 
 **Sample Data:**
+
 ```sql
 INSERT INTO users VALUES (
     1,
@@ -100,6 +99,7 @@ CREATE INDEX idx_devices_group ON devices(group_name);
 ```
 
 **Sample Data:**
+
 ```sql
 INSERT INTO devices VALUES (
     '192.168.1.100',
@@ -148,6 +148,7 @@ CREATE INDEX idx_readings_timestamp ON readings(timestamp);
 ```
 
 **Sample Data:**
+
 ```sql
 INSERT INTO readings VALUES (
     1,
@@ -165,7 +166,7 @@ INSERT INTO readings VALUES (
 );
 ```
 
-### Table: daily_summaries
+### Table: daily\_summaries
 
 Aggregated daily statistics.
 
@@ -188,7 +189,7 @@ CREATE TABLE daily_summaries (
 CREATE INDEX idx_daily_device_date ON daily_summaries(device_ip, date);
 ```
 
-### Table: electricity_rates
+### Table: electricity\_rates
 
 Stores electricity rate configurations.
 
@@ -245,7 +246,7 @@ CREATE TABLE electricity_rates (
 }
 ```
 
-### Table: user_permissions
+### Table: user\_permissions
 
 Maps users to specific permissions.
 
@@ -263,7 +264,7 @@ CREATE TABLE user_permissions (
 );
 ```
 
-### Table: system_config
+### Table: system\_config
 
 Stores system-wide configuration.
 
@@ -282,7 +283,7 @@ INSERT INTO system_config VALUES
     ('timezone', 'America/New_York', 'string', 'System timezone', CURRENT_TIMESTAMP);
 ```
 
-### Table: audit_log
+### Table: audit\_log
 
 Tracks important system events.
 
@@ -308,16 +309,14 @@ CREATE INDEX idx_audit_user ON audit_log(user_id);
 
 ### Database Structure
 
-```
-Database: kasa_monitor
-├── Bucket: device_data
-│   ├── Measurement: power
-│   ├── Measurement: energy
-│   └── Measurement: costs
-└── Bucket: system_metrics
-    ├── Measurement: performance
-    └── Measurement: api_calls
-```
+    Database: kasa_monitor
+    ├── Bucket: device_data
+    │   ├── Measurement: power
+    │   ├── Measurement: energy
+    │   └── Measurement: costs
+    └── Bucket: system_metrics
+        ├── Measurement: performance
+        └── Measurement: api_calls
 
 ### Measurement: power
 
@@ -334,18 +333,20 @@ power,device_ip=192.168.1.100,device_name=Living\ Room,device_type=plug
 ```
 
 **Fields:**
-- `current_w`: Current power in watts (float)
-- `voltage_v`: Voltage (float)
-- `current_a`: Current in amperes (float)
-- `power_factor`: Power factor 0-1 (float)
-- `is_on`: Device state (boolean)
+
+*   `current_w`: Current power in watts (float)
+*   `voltage_v`: Voltage (float)
+*   `current_a`: Current in amperes (float)
+*   `power_factor`: Power factor 0-1 (float)
+*   `is_on`: Device state (boolean)
 
 **Tags:**
-- `device_ip`: Device IP address
-- `device_name`: Device friendly name
-- `device_type`: plug/switch/bulb/strip
-- `location`: Room/zone
-- `group`: Device group
+
+*   `device_ip`: Device IP address
+*   `device_name`: Device friendly name
+*   `device_type`: plug/switch/bulb/strip
+*   `location`: Room/zone
+*   `group`: Device group
 
 ### Measurement: energy
 
@@ -360,13 +361,15 @@ energy,device_ip=192.168.1.100,period=daily
 ```
 
 **Fields:**
-- `kwh`: Energy consumed (float)
-- `cost`: Calculated cost (float)
-- `on_hours`: Hours device was on (float)
+
+*   `kwh`: Energy consumed (float)
+*   `cost`: Calculated cost (float)
+*   `on_hours`: Hours device was on (float)
 
 **Tags:**
-- `device_ip`: Device IP address
-- `period`: hourly/daily/monthly
+
+*   `device_ip`: Device IP address
+*   `period`: hourly/daily/monthly
 
 ### Measurement: costs
 
@@ -387,6 +390,7 @@ costs,device_ip=192.168.1.100,rate_type=tou,period=daily
 ### Common Queries
 
 **Get device status:**
+
 ```sql
 SELECT d.*, 
        r.power_w, 
@@ -402,6 +406,7 @@ WHERE r.timestamp = (
 ```
 
 **Calculate daily costs:**
+
 ```sql
 SELECT 
     device_ip,
@@ -414,6 +419,7 @@ ORDER BY date DESC;
 ```
 
 **Get user permissions:**
+
 ```sql
 SELECT u.username, 
        u.role,
@@ -427,6 +433,7 @@ GROUP BY u.id;
 ### Data Retention
 
 **SQLite Cleanup:**
+
 ```sql
 -- Delete old readings (keep summaries)
 DELETE FROM readings 
@@ -437,6 +444,7 @@ VACUUM;
 ```
 
 **InfluxDB Retention Policy:**
+
 ```influxql
 CREATE RETENTION POLICY "autogen" 
 ON "kasa_monitor" 
@@ -454,6 +462,7 @@ REPLICATION 1;
 ### Continuous Queries
 
 **InfluxDB Downsampling:**
+
 ```influxql
 -- Hourly aggregation
 CREATE CONTINUOUS QUERY "cq_hourly" 
@@ -485,6 +494,7 @@ END;
 ### Backup Commands
 
 **SQLite:**
+
 ```bash
 # Online backup
 sqlite3 /app/data/kasa_monitor.db ".backup /backup/kasa_monitor.db"
@@ -494,6 +504,7 @@ sqlite3 /app/data/kasa_monitor.db .dump > backup.sql
 ```
 
 **InfluxDB:**
+
 ```bash
 # Backup
 influx backup /backup/influxdb -t $INFLUX_TOKEN
@@ -505,6 +516,7 @@ influx restore /backup/influxdb -t $INFLUX_TOKEN
 ### Performance Optimization
 
 **SQLite:**
+
 ```sql
 -- Analyze tables
 ANALYZE;
@@ -520,6 +532,7 @@ PRAGMA optimize;
 ```
 
 **InfluxDB:**
+
 ```bash
 # Compact shards
 influx-inspect buildtsi -datadir /var/lib/influxdb/data
@@ -583,12 +596,14 @@ for row in cursor:
 ### Connection Strings
 
 **SQLite:**
+
 ```python
 import sqlite3
 conn = sqlite3.connect('/app/data/kasa_monitor.db')
 ```
 
 **InfluxDB:**
+
 ```python
 from influxdb_client import InfluxDBClient
 client = InfluxDBClient(
@@ -602,7 +617,7 @@ client = InfluxDBClient(
 
 ```bash
 # SQLite via API
-curl http://localhost:8000/api/devices
+curl http://localhost:5272/api/devices
 
 # InfluxDB direct
 curl -G http://localhost:8086/query \
@@ -611,14 +626,14 @@ curl -G http://localhost:8086/query \
 
 ## Related Pages
 
-- [API Documentation](API-Documentation) - Database access via API
-- [Backup & Recovery](Backup-Recovery) - Database backup procedures
-- [Performance Tuning](Performance-Tuning) - Database optimization
-- [Installation](Installation) - Initial database setup
+*   [API Documentation](API-Documentation) - Database access via API
+*   [Backup & Recovery](Backup-Recovery) - Database backup procedures
+*   [Performance Tuning](Performance-Tuning) - Database optimization
+*   [Installation](Installation) - Initial database setup
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

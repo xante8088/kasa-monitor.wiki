@@ -4,17 +4,15 @@ Comprehensive guide for backing up and restoring your Kasa Monitor data.
 
 ## Backup Strategy Overview
 
-```
-┌─────────────────────────────────────┐
-│        Backup Components            │
-├─────────────────────────────────────┤
-│  1. Database (SQLite)               │
-│  2. Configuration Files             │
-│  3. Docker Volumes                  │
-│  4. InfluxDB Data (if used)        │
-│  5. User Settings                   │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │        Backup Components            │
+    ├─────────────────────────────────────┤
+    │  1. Database (SQLite)               │
+    │  2. Configuration Files             │
+    │  3. Docker Volumes                  │
+    │  4. InfluxDB Data (if used)        │
+    │  5. User Settings                   │
+    └─────────────────────────────────────┘
 
 ## Quick Backup
 
@@ -202,6 +200,7 @@ services:
 ### Backup to Cloud
 
 **AWS S3:**
+
 ```bash
 #!/bin/bash
 # backup-to-s3.sh
@@ -220,6 +219,7 @@ aws s3 ls s3://your-bucket/kasa-monitor/backups/
 ```
 
 **Google Cloud Storage:**
+
 ```bash
 # Upload to GCS
 gsutil cp kasa-backup-*.tar.gz gs://your-bucket/kasa-monitor/backups/
@@ -229,6 +229,7 @@ gsutil lifecycle set lifecycle.json gs://your-bucket
 ```
 
 **Backblaze B2:**
+
 ```bash
 # Upload to B2
 b2 upload-file \
@@ -480,9 +481,9 @@ docker-compose -f docker-compose.test.yml down
 
 ### 3-2-1 Rule
 
-- **3** copies of important data
-- **2** different storage media
-- **1** offsite backup
+*   **3** copies of important data
+*   **2** different storage media
+*   **1** offsite backup
 
 ```bash
 # Implementation
@@ -578,12 +579,14 @@ fi
 ### Common Issues
 
 **Backup fails with "Permission denied"**
+
 ```bash
 # Fix permissions
 docker exec -u root kasa-monitor chown -R appuser:appuser /app/data
 ```
 
 **Restore fails with "Database locked"**
+
 ```bash
 # Stop all connections
 docker-compose down
@@ -591,6 +594,7 @@ docker-compose up -d
 ```
 
 **Backup too large**
+
 ```bash
 # Compress more aggressively
 tar czf - /data | xz -9 > backup.tar.xz
@@ -604,14 +608,14 @@ tar czf backup.tar.gz \
 
 ## Related Pages
 
-- [Database Schema](Database-Schema) - Understanding data structure
-- [Docker Deployment](Docker-Deployment) - Container management
-- [Security Guide](Security-Guide) - Securing backups
-- [System Configuration](System-Configuration) - Backup settings
+*   [Database Schema](Database-Schema) - Understanding data structure
+*   [Docker Deployment](Docker-Deployment) - Container management
+*   [Security Guide](Security-Guide) - Securing backups
+*   [System Configuration](System-Configuration) - Backup settings
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

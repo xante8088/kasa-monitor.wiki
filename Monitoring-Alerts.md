@@ -4,17 +4,15 @@ Comprehensive guide for monitoring Kasa Monitor system health and configuring al
 
 ## Monitoring Overview
 
-```
-┌─────────────────────────────────────┐
-│      Monitoring Components          │
-├─────────────────────────────────────┤
-│  1. System Metrics                  │
-│  2. Device Monitoring               │
-│  3. Energy Alerts                   │
-│  4. Cost Notifications              │
-│  5. Health Checks                   │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │      Monitoring Components          │
+    ├─────────────────────────────────────┤
+    │  1. System Metrics                  │
+    │  2. Device Monitoring               │
+    │  3. Energy Alerts                   │
+    │  4. Cost Notifications              │
+    │  5. Health Checks                   │
+    └─────────────────────────────────────┘
 
 ## Quick Setup
 
@@ -153,6 +151,7 @@ async def update_device_metrics(device_ip, data):
 ### Alert Rules
 
 **config/alerts.yml:**
+
 ```yaml
 alerts:
   # Power alerts
@@ -529,7 +528,7 @@ async def send_daily_report():
 #!/bin/bash
 # health-check.sh
 
-URL="http://localhost:8000/health"
+URL="http://localhost:5272/health"
 MAX_RETRIES=3
 RETRY_DELAY=5
 
@@ -671,13 +670,13 @@ async def acknowledge_alert(
 
 ## Monitoring Best Practices
 
-1. **Set Appropriate Thresholds** - Avoid alert fatigue
-2. **Use Alert Priorities** - Critical vs informational
-3. **Implement Rate Limiting** - Prevent alert storms
-4. **Test Alert Channels** - Ensure notifications work
-5. **Regular Review** - Adjust thresholds based on patterns
-6. **Document Runbooks** - Response procedures for alerts
-7. **Archive Old Alerts** - Maintain performance
+1.  **Set Appropriate Thresholds** - Avoid alert fatigue
+2.  **Use Alert Priorities** - Critical vs informational
+3.  **Implement Rate Limiting** - Prevent alert storms
+4.  **Test Alert Channels** - Ensure notifications work
+5.  **Regular Review** - Adjust thresholds based on patterns
+6.  **Document Runbooks** - Response procedures for alerts
+7.  **Archive Old Alerts** - Maintain performance
 
 ## Troubleshooting
 
@@ -715,14 +714,14 @@ update_metrics()
 
 ## Related Pages
 
-- [System Configuration](System-Configuration) - Alert configuration
-- [Dashboard Overview](Dashboard-Overview) - Monitoring UI
-- [API Documentation](API-Documentation) - Alert APIs
-- [Performance Tuning](Performance-Tuning) - Metric optimization
+*   [System Configuration](System-Configuration) - Alert configuration
+*   [Dashboard Overview](Dashboard-Overview) - Monitoring UI
+*   [API Documentation](API-Documentation) - Alert APIs
+*   [Performance Tuning](Performance-Tuning) - Metric optimization
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

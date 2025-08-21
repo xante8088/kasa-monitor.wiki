@@ -6,32 +6,32 @@ Comprehensive data export and analysis system for Kasa Monitor device and energy
 
 The Data Export System provides powerful tools for exporting, analyzing, and sharing your energy monitoring data. Export device readings, cost analysis, and system reports in multiple formats for external analysis, compliance reporting, or data backup.
 
-```
-┌─────────────────────────────────────┐
-│         Data Export System         │
-├─────────────────────────────────────┤
-│  1. Device Data Export              │
-│  2. Energy Analysis Reports         │
-│  3. Cost Analysis Export            │
-│  4. Custom Report Generation        │
-│  5. Scheduled Export Jobs           │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │         Data Export System         │
+    ├─────────────────────────────────────┤
+    │  1. Device Data Export              │
+    │  2. Energy Analysis Reports         │
+    │  3. Cost Analysis Export            │
+    │  4. Custom Report Generation        │
+    │  5. Scheduled Export Jobs           │
+    └─────────────────────────────────────┘
 
 ## Features
 
 ### ✅ **Available Export Types**
-- **Device Readings** - Power, energy, voltage data
-- **Cost Analysis** - Energy costs and rate calculations
-- **System Reports** - Device status, health metrics
-- **Audit Logs** - Security and activity logs
-- **Configuration Data** - Device and user settings
+
+*   **Device Readings** - Power, energy, voltage data
+*   **Cost Analysis** - Energy costs and rate calculations
+*   **System Reports** - Device status, health metrics
+*   **Audit Logs** - Security and activity logs
+*   **Configuration Data** - Device and user settings
 
 ### ✅ **Supported Formats**
-- **CSV** - Spreadsheet compatible
-- **JSON** - API integration friendly
-- **Excel** - Advanced spreadsheet analysis
-- **PDF** - Professional reports
+
+*   **CSV** - Spreadsheet compatible
+*   **JSON** - API integration friendly
+*   **Excel** - Advanced spreadsheet analysis
+*   **PDF** - Professional reports
 
 ## Quick Start
 
@@ -70,6 +70,7 @@ GET /api/exports/formats
 ```
 
 **Response:**
+
 ```json
 {
   "formats": [
@@ -106,6 +107,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "devices": [
@@ -128,6 +130,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "metrics": [
@@ -186,6 +189,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "export_id": "export_12345",
@@ -204,6 +208,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "export_id": "export_12345",
@@ -226,6 +231,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "exports": [
@@ -423,6 +429,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "preview": [
@@ -451,6 +458,7 @@ Authorization: Bearer {token}
 ```
 
 **Response:**
+
 ```json
 {
   "total_exports": 156,
@@ -477,6 +485,7 @@ Authorization: Bearer {token}
 ### Common Error Responses
 
 **Invalid date range:**
+
 ```json
 {
   "detail": "Invalid date range",
@@ -486,6 +495,7 @@ Authorization: Bearer {token}
 ```
 
 **Export not found:**
+
 ```json
 {
   "detail": "Export not found",
@@ -495,6 +505,7 @@ Authorization: Bearer {token}
 ```
 
 **Export expired:**
+
 ```json
 {
   "detail": "Export expired",
@@ -507,10 +518,10 @@ Authorization: Bearer {token}
 
 ### Data Access Control
 
-- **User-based filtering** - Users only see their own devices
-- **Role-based access** - Different export capabilities by role
-- **Audit logging** - All export activities are logged
-- **Temporary files** - Export files auto-delete after 7 days
+*   **User-based filtering** - Users only see their own devices
+*   **Role-based access** - Different export capabilities by role
+*   **Audit logging** - All export activities are logged
+*   **Temporary files** - Export files auto-delete after 7 days
 
 ### Data Privacy
 
@@ -576,7 +587,7 @@ def export_device_data(token, device_ip, start_date, end_date):
     }
     
     response = requests.post(
-        "http://localhost:8000/api/exports/create",
+        "http://localhost:5272/api/exports/create",
         json=export_request,
         headers={"Authorization": f"Bearer {token}"}
     )
@@ -586,7 +597,7 @@ def export_device_data(token, device_ip, start_date, end_date):
     # Wait for completion and download
     while True:
         status_response = requests.get(
-            f"http://localhost:8000/api/exports/{export_id}",
+            f"http://localhost:5272/api/exports/{export_id}",
             headers={"Authorization": f"Bearer {token}"}
         )
         
@@ -600,7 +611,7 @@ def export_device_data(token, device_ip, start_date, end_date):
     
     # Download data
     download_response = requests.get(
-        f"http://localhost:8000/api/exports/download/{export_id}",
+        f"http://localhost:5272/api/exports/download/{export_id}",
         headers={"Authorization": f"Bearer {token}"}
     )
     
@@ -678,7 +689,7 @@ class KasaDataExporter {
 }
 
 // Usage
-const exporter = new KasaDataExporter('http://localhost:8000', 'your_jwt_token');
+const exporter = new KasaDataExporter('http://localhost:5272', 'your_jwt_token');
 
 const exportConfig = {
     export_type: 'device_data',
@@ -717,27 +728,27 @@ async function exportData() {
 
 ## Related Pages
 
-- [API Documentation](API-Documentation) - Complete API reference
-- [Audit Logging](Audit-Logging) - Audit log export features
-- [Cost Analysis](Cost-Analysis) - Cost calculation details
-- [Device Management](Device-Management) - Device data structure
+*   [API Documentation](API-Documentation) - Complete API reference
+*   [Audit Logging](Audit-Logging) - Audit log export features
+*   [Cost Analysis](Cost-Analysis) - Cost calculation details
+*   [Device Management](Device-Management) - Device data structure
 
 ## Implementation Notes
 
 The Data Export System is a fully implemented feature that provides:
 
-- **Real-time export processing** with background job support
-- **Multiple format support** including CSV, JSON, Excel, and PDF
-- **Flexible filtering and aggregation** options
-- **Security and privacy controls** with user-based access
-- **Integration-friendly APIs** for external systems
-- **Performance optimization** for large datasets
+*   **Real-time export processing** with background job support
+*   **Multiple format support** including CSV, JSON, Excel, and PDF
+*   **Flexible filtering and aggregation** options
+*   **Security and privacy controls** with user-based access
+*   **Integration-friendly APIs** for external systems
+*   **Performance optimization** for large datasets
 
 All exports are tracked through audit logging and include automatic cleanup of temporary files.
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added

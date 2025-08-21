@@ -4,28 +4,28 @@ Comprehensive troubleshooting guide for Docker-related issues with Kasa Monitor.
 
 ## Docker Overview
 
-```
-┌─────────────────────────────────────┐
-│     Common Docker Issues            │
-├─────────────────────────────────────┤
-│  1. Container Won't Start           │
-│  2. Network Connectivity            │
-│  3. Volume Permissions              │
-│  4. Resource Constraints            │
-│  5. Image Problems                  │
-└─────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────┐
+    │     Common Docker Issues            │
+    ├─────────────────────────────────────┤
+    │  1. Container Won't Start           │
+    │  2. Network Connectivity            │
+    │  3. Volume Permissions              │
+    │  4. Resource Constraints            │
+    │  5. Image Problems                  │
+    └─────────────────────────────────────┘
 
 ## Container Startup Issues
 
 ### Container Exits Immediately
 
 **Symptoms:**
-- Container starts then stops
-- Exit code 1, 125, 126, or 127
-- No logs available
+
+*   Container starts then stops
+*   Exit code 1, 125, 126, or 127
+*   No logs available
 
 **Diagnosis:**
+
 ```bash
 # Check exit code
 docker ps -a | grep kasa-monitor
@@ -43,22 +43,24 @@ docker run -it --entrypoint /bin/sh xante8088/kasa-monitor
 **Common Causes & Solutions:**
 
 #### 1. Port Already in Use
+
 ```bash
 # Check if ports are in use
-sudo netstat -tulpn | grep -E "3000|8000"
+sudo netstat -tulpn | grep -E "3000|5272"
 sudo lsof -i :3000
-sudo lsof -i :8000
+sudo lsof -i :5272
 
 # Solution: Use different ports
-docker run -p 3001:3000 -p 8001:8000 xante8088/kasa-monitor
+docker run -p 3001:3000 -p 8001:5272 xante8088/kasa-monitor
 
 # Or in docker-compose.yml
 ports:
   - "3001:3000"
-  - "8001:8000"
+  - "8001:5272"
 ```
 
 #### 2. Missing Environment Variables
+
 ```bash
 # Check required variables
 docker run -e NODE_ENV=production \
@@ -71,6 +73,7 @@ docker run --env-file .env xante8088/kasa-monitor
 ```
 
 #### 3. Incorrect Entrypoint
+
 ```bash
 # Override entrypoint for debugging
 docker run --entrypoint /bin/bash -it xante8088/kasa-monitor
@@ -83,9 +86,10 @@ chmod +x /app/start.sh
 ### Container Crash Loop
 
 **Symptoms:**
-- Container restarts repeatedly
-- Status: "Restarting"
-- High restart count
+
+*   Container restarts repeatedly
+*   Status: "Restarting"
+*   High restart count
 
 **Solutions:**
 
@@ -108,9 +112,10 @@ docker run -m 512m --cpus="1.0" xante8088/kasa-monitor
 ### Cannot Access Web Interface
 
 **Symptoms:**
-- Cannot reach http://localhost:3000
-- Connection refused or timeout
-- "This site can't be reached"
+
+*   Cannot reach http://localhost:3000
+*   Connection refused or timeout
+*   "This site can't be reached"
 
 **Diagnosis & Solutions:**
 
@@ -138,7 +143,7 @@ curl http://172.17.0.2:3000  # Use container IP
 # 7. Firewall issues
 sudo ufw status
 sudo ufw allow 3000/tcp
-sudo ufw allow 8000/tcp
+sudo ufw allow 5272/tcp
 ```
 
 ### Container Cannot Reach Devices
@@ -146,11 +151,13 @@ sudo ufw allow 8000/tcp
 **Problem:** Container isolated from local network
 
 **Solution 1: Host Network Mode**
+
 ```bash
 docker run --network host xante8088/kasa-monitor
 ```
 
 **Solution 2: Custom Bridge Network**
+
 ```bash
 # Create network
 docker network create --driver bridge \
@@ -163,6 +170,7 @@ docker run --network kasa-net xante8088/kasa-monitor
 ```
 
 **Solution 3: Macvlan Network**
+
 ```bash
 # Create macvlan
 docker network create -d macvlan \
@@ -197,9 +205,10 @@ dns:
 ### Permission Denied Errors
 
 **Symptoms:**
-- "Permission denied" in logs
-- Cannot write to database
-- Cannot create files
+
+*   "Permission denied" in logs
+*   Cannot write to database
+*   Cannot create files
 
 **Solutions:**
 
@@ -254,9 +263,10 @@ docker exec kasa-monitor rm -f /app/data/kasa_monitor.db-shm
 ### Out of Memory
 
 **Symptoms:**
-- Container killed with exit code 137
-- "Out of memory" in system logs
-- Container becomes unresponsive
+
+*   Container killed with exit code 137
+*   "Out of memory" in system logs
+*   Container becomes unresponsive
 
 **Solutions:**
 
@@ -385,7 +395,7 @@ services:
     depends_on:
       - database
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:5272/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -418,7 +428,7 @@ wsl --set-default-version 2
 # Settings -> Troubleshoot -> Reset to factory defaults
 
 # Firewall blocking
-New-NetFirewallRule -DisplayName "Docker" -Direction Inbound -Protocol TCP -LocalPort 3000,8000 -Action Allow
+New-NetFirewallRule -DisplayName "Docker" -Direction Inbound -Protocol TCP -LocalPort 3000,5272 -Action Allow
 ```
 
 ### macOS-Specific Issues
@@ -478,7 +488,7 @@ docker logs kasa-monitor > kasa-monitor.log 2>&1
 docker inspect kasa-monitor | jq '.[0].State.Health'
 
 # Run health check manually
-docker exec kasa-monitor /bin/sh -c "curl -f http://localhost:8000/health"
+docker exec kasa-monitor /bin/sh -c "curl -f http://localhost:5272/health"
 
 # View health check logs
 docker inspect kasa-monitor | jq '.[0].State.Health.Log'
@@ -509,12 +519,12 @@ docker run -d \
   --restart unless-stopped \
   -v kasa_data:/app/data \
   -p 3000:3000 \
-  -p 8000:8000 \
+  -p 5272:5272 \
   xante8088/kasa-monitor
 
 # Verify
 sleep 10
-curl http://localhost:8000/health
+curl http://localhost:5272/health
 ```
 
 ### Data Recovery
@@ -534,13 +544,13 @@ docker exec kasa-monitor sqlite3 /app/data/kasa_monitor.db "PRAGMA integrity_che
 
 ## Prevention Best Practices
 
-1. **Always Use Named Volumes** for persistent data
-2. **Set Resource Limits** to prevent system exhaustion
-3. **Enable Health Checks** for automatic recovery
-4. **Use Specific Image Tags** instead of latest
-5. **Regular Backups** of data volumes
-6. **Monitor Container Logs** for early warning signs
-7. **Test in Development** before production deployment
+1.  **Always Use Named Volumes** for persistent data
+2.  **Set Resource Limits** to prevent system exhaustion
+3.  **Enable Health Checks** for automatic recovery
+4.  **Use Specific Image Tags** instead of latest
+5.  **Regular Backups** of data volumes
+6.  **Monitor Container Logs** for early warning signs
+7.  **Test in Development** before production deployment
 
 ## Diagnostic Script
 
@@ -581,14 +591,14 @@ docker inspect kasa-monitor | jq '.[0].State.Health.Status'
 
 ## Related Pages
 
-- [Docker Deployment](Docker-Deployment) - Deployment guide
-- [Installation](Installation) - Installation instructions
-- [Common Issues](Common-Issues) - General troubleshooting
-- [Device Discovery Issues](Device-Discovery-Issues) - Network-specific issues
+*   [Docker Deployment](Docker-Deployment) - Deployment guide
+*   [Installation](Installation) - Installation instructions
+*   [Common Issues](Common-Issues) - General troubleshooting
+*   [Device Discovery Issues](Device-Discovery-Issues) - Network-specific issues
 
----
+***
 
-**Document Version:** 1.0.0  
-**Last Updated:** 2025-08-20  
-**Review Status:** Current  
+**Document Version:** 1.0.0\
+**Last Updated:** 2025-08-20\
+**Review Status:** Current\
 **Change Summary:** Initial version tracking added
